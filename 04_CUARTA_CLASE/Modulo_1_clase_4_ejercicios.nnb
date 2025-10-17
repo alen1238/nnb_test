@@ -1,0 +1,242 @@
+{
+    "cells": [
+        {
+            "language": "markdown",
+            "source": [
+                "### **Ejercicio 1: Crear una Página de Portafolio Personal**\r\n\r\n#### **Descripción:**\r\nCrea una página HTML que sirva como portafolio personal. La página debe tener:\r\n- Un encabezado con el nombre y profesión del usuario.\r\n- Una sección con un breve párrafo introductorio sobre el usuario.\r\n- Una lista de habilidades (por ejemplo: HTML, CSS, JavaScript, etc.).\r\n- Estilo con CSS para hacer que la página se vea profesional.\r\n- Usa JavaScript para mostrar un mensaje de bienvenida personalizado que dependa de la hora del día (por ejemplo: \"Buenos días\", \"Buenas tardes\", \"Buenas noches\").\r\n\r\n#### **Solución:**\r\n\r\n##### **HTML:**\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "<!DOCTYPE html>\r\n<html lang=\"es\">\r\n<head>\r\n    <meta charset=\"UTF-8\">\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n    <title>Portafolio Personal</title>\r\n    <link rel=\"stylesheet\" href=\"styles.css\">\r\n</head>\r\n<body>\r\n    <header>\r\n        <h1>Juan Pérez</h1>\r\n        <h2>Desarrollador Web</h2>\r\n    </header>\r\n    <section id=\"introduccion\">\r\n        <p>Hola, soy Juan Pérez, un desarrollador web apasionado por el diseño y la programación. Aquí te muestro mis habilidades:</p>\r\n        <ul id=\"habilidades\">\r\n            <li>HTML</li>\r\n            <li>CSS</li>\r\n            <li>JavaScript</li>\r\n            <li>React</li>\r\n        </ul>\r\n    </section>\r\n    <section id=\"bienvenida\">\r\n        <p id=\"mensaje\"></p>\r\n    </section>\r\n    <script src=\"script.js\"></script>\r\n</body>\r\n</html>\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "##### **CSS (styles.css):**"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "/* General */\r\nbody {\r\n    font-family: Arial, sans-serif;\r\n    margin: 0;\r\n    padding: 0;\r\n    background-color: #f4f4f4;\r\n    color: #333;\r\n}\r\n\r\n/* Estilos del header */\r\nheader {\r\n    background-color: #4CAF50;\r\n    color: white;\r\n    text-align: center;\r\n    padding: 20px;\r\n}\r\n\r\nheader h1 {\r\n    margin: 0;\r\n}\r\n\r\nheader h2 {\r\n    margin: 0;\r\n}\r\n\r\n/* Estilo de la sección de introducción */\r\n#introduccion {\r\n    text-align: center;\r\n    margin: 20px;\r\n}\r\n\r\n#habilidades {\r\n    list-style-type: none;\r\n    padding: 0;\r\n}\r\n\r\n#habilidades li {\r\n    margin: 5px 0;\r\n    font-size: 18px;\r\n}\r\n\r\n/* Estilo de la sección de bienvenida */\r\n#bienvenida {\r\n    text-align: center;\r\n    margin: 20px;\r\n}\r\n\r\n#mensaje {\r\n    font-size: 20px;\r\n    font-weight: bold;\r\n}\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "##### **JavaScript (script.js):**"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "// Guía de estilo de Airbnb: Usamos const y let según sea necesario\r\nconst mensajeElement = document.getElementById(\"mensaje\");\r\n\r\n// Función para obtener el saludo según la hora\r\nfunction obtenerSaludo() {\r\n    const hora = new Date().getHours();\r\n    let saludo = '';\r\n\r\n    if (hora >= 6 && hora < 12) {\r\n        saludo = '¡Buenos días!';\r\n    } else if (hora >= 12 && hora < 18) {\r\n        saludo = '¡Buenas tardes!';\r\n    } else {\r\n        saludo = '¡Buenas noches!';\r\n    }\r\n\r\n    return saludo;\r\n}\r\n\r\n// Llamamos a la función y mostramos el mensaje\r\nmensajeElement.innerHTML = obtenerSaludo();\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Ejercicio 2: Formulario de Contacto con Validación de Campos**\r\n\r\n#### **Descripción:**\r\nCrea un formulario de contacto que incluya:\r\n- Nombre (campo obligatorio).\r\n- Correo electrónico (campo obligatorio y validación de formato).\r\n- Mensaje (campo obligatorio).\r\n- Usa CSS para darle estilo al formulario.\r\n- Usa JavaScript para validar los campos antes de enviar el formulario, y muestra un mensaje de error si algún campo está vacío o tiene formato incorrecto.\r\n\r\n#### **Solución:**\r\n\r\n##### **HTML:**\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "<!DOCTYPE html>\r\n<html lang=\"es\">\r\n<head>\r\n    <meta charset=\"UTF-8\">\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n    <title>Formulario de Contacto</title>\r\n    <link rel=\"stylesheet\" href=\"styles.css\">\r\n</head>\r\n<body>\r\n    <h1>Formulario de Contacto</h1>\r\n    <form id=\"contactoForm\" onsubmit=\"return validarFormulario()\">\r\n        <label for=\"nombre\">Nombre:</label>\r\n        <input type=\"text\" id=\"nombre\" name=\"nombre\" required>\r\n\r\n        <label for=\"email\">Correo electrónico:</label>\r\n        <input type=\"email\" id=\"email\" name=\"email\" required>\r\n\r\n        <label for=\"mensaje\">Mensaje:</label>\r\n        <textarea id=\"mensaje\" name=\"mensaje\" required></textarea>\r\n\r\n        <button type=\"submit\">Enviar</button>\r\n        <p id=\"error\" style=\"color:red;\"></p>\r\n    </form>\r\n    <script src=\"script.js\"></script>\r\n</body>\r\n</html>\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "##### **CSS (styles.css):**"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "body {\r\n    font-family: Arial, sans-serif;\r\n    margin: 20px;\r\n    padding: 0;\r\n    background-color: #f4f4f4;\r\n}\r\n\r\nh1 {\r\n    text-align: center;\r\n    margin-bottom: 30px;\r\n}\r\n\r\nform {\r\n    max-width: 500px;\r\n    margin: 0 auto;\r\n    background-color: #fff;\r\n    padding: 20px;\r\n    border-radius: 8px;\r\n    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);\r\n}\r\n\r\nlabel {\r\n    display: block;\r\n    margin-bottom: 5px;\r\n}\r\n\r\ninput, textarea {\r\n    width: 100%;\r\n    padding: 10px;\r\n    margin-bottom: 20px;\r\n    border: 1px solid #ddd;\r\n    border-radius: 4px;\r\n}\r\n\r\nbutton {\r\n    background-color: #4CAF50;\r\n    color: white;\r\n    padding: 10px 15px;\r\n    border: none;\r\n    border-radius: 4px;\r\n    cursor: pointer;\r\n}\r\n\r\nbutton:hover {\r\n    background-color: #45a049;\r\n}\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "##### **JavaScript (script.js):**"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "// Función para validar el formulario\r\nfunction validarFormulario() {\r\n    const nombre = document.getElementById(\"nombre\").value;\r\n    const email = document.getElementById(\"email\").value;\r\n    const mensaje = document.getElementById(\"mensaje\").value;\r\n    const errorElement = document.getElementById(\"error\");\r\n\r\n    if (nombre === \"\" || email === \"\" || mensaje === \"\") {\r\n        errorElement.innerHTML = \"Todos los campos son obligatorios.\";\r\n        return false;\r\n    }\r\n\r\n    const emailRegex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\r\n    if (!emailRegex.test(email)) {\r\n        errorElement.innerHTML = \"Por favor, ingresa un correo electrónico válido.\";\r\n        return false;\r\n    }\r\n\r\n    errorElement.innerHTML = \"\";\r\n    return true; // Si todo es válido, el formulario se envía\r\n}\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Ejercicio 3: Crear una Galería de Imágenes con Función de Lightbox**\r\n\r\n#### **Descripción:**\r\nCrea una galería de imágenes en la que cada imagen al hacer clic abra una versión ampliada de la misma en una vista de \"lightbox\".\r\n- La galería debe ser responsiva.\r\n- Usa JavaScript para implementar la funcionalidad de apertura y cierre del lightbox.\r\n- Aplica un estilo adecuado con CSS.\r\n\r\n#### **Solución:**\r\n\r\n##### **HTML:**\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "<!DOCTYPE html>\r\n<html lang=\"es\">\r\n<head>\r\n    <meta charset=\"UTF-8\">\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n    <title>Galería de Imágenes</title>\r\n    <link rel=\"stylesheet\" href=\"styles.css\">\r\n</head>\r\n<body>\r\n    <h1>Galería de Imágenes</h1>\r\n    <div class=\"galeria\">\r\n        <img src=\"imagen1.jpg\" alt=\"Imagen 1\" class=\"imagen\" onclick=\"abrirLightbox(this)\">\r\n        <img src=\"imagen2.jpg\" alt=\"Imagen 2\" class=\"imagen\" onclick=\"abrirLightbox(this)\">\r\n        <img src=\"imagen3.jpg\" alt=\"Imagen 3\" class=\"imagen\" onclick=\"abrirLightbox(this)\">\r\n    </div>\r\n\r\n    <!-- Lightbox -->\r\n    <div id=\"lightbox\" onclick=\"cerrarLightbox()\">\r\n        <img id=\"lightboxImg\" src=\"\" alt=\"Imagen ampliada\">\r\n    </div>\r\n\r\n    <script src=\"script.js\"></script>\r\n</body>\r\n</html>\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "##### **CSS (styles.css):**"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "body {\r\n    font-family: Arial, sans-serif;\r\n    text-align: center;\r\n}\r\n\r\n.galeria {\r\n    display: flex;\r\n    justify-content: center;\r\n    gap: 15px;\r\n}\r\n\r\n.imagen {\r\n    width: 150px;\r\n    height: 150px;\r\n    cursor: pointer;\r\n    transition: transform 0.2s;\r\n}\r\n\r\n.imagen:hover {\r\n    transform: scale(1.1);\r\n}\r\n\r\n/* Lightbox */\r\n#lightbox {\r\n    display: none;\r\n    position: fixed;\r\n    top: 0;\r\n    left: 0;\r\n    width: 100%;\r\n    height: 100%;\r\n    background-color: rgba(0, 0, 0, 0.8);\r\n    justify-content: center;\r\n    align-items: center;\r\n    z-index: 10;\r\n}\r\n\r\n#lightboxImg {\r\n    max-width: 90%;\r\n    max-height: 90%;\r\n}\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "##### **JavaScript (script.js):**"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "// Función para abrir el lightbox con la imagen seleccionada\r\nfunction abrirLightbox(imagen) {\r\n    const lightbox = document.getElementById(\"lightbox\");\r\n    const lightboxImg = document.getElementById(\"\r\n\r\nlightboxImg\");\r\n\r\n    lightboxImg.src = imagen.src;\r\n    lightbox.style.display = \"flex\";\r\n}\r\n\r\n// Función para cerrar el lightbox\r\nfunction cerrarLightbox() {\r\n    const lightbox = document.getElementById(\"lightbox\");\r\n    lightbox.style.display = \"none\";\r\n}\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Ejercicio 4: Contador de Visitas**\r\n\r\n#### **Descripción:**\r\nCrear una página que cuente la cantidad de veces que se ha visitado.\r\n- Guarda el número de visitas en el almacenamiento local del navegador (`localStorage`).\r\n- Muestra el número de visitas en un área de la página.\r\n\r\n#### **Solución:**\r\n\r\n##### **HTML:**\r\n\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "<!DOCTYPE html>\r\n<html lang=\"es\">\r\n<head>\r\n    <meta charset=\"UTF-8\">\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n    <title>Contador de Visitas</title>\r\n    <link rel=\"stylesheet\" href=\"styles.css\">\r\n</head>\r\n<body>\r\n    <h1>Bienvenido a nuestra página</h1>\r\n    <p id=\"visitas\">Número de visitas: 0</p>\r\n    <script src=\"script.js\"></script>\r\n</body>\r\n</html>\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "##### **CSS (styles.css):**"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "body {\r\n    font-family: Arial, sans-serif;\r\n    text-align: center;\r\n    padding: 20px;\r\n}\r\n\r\n#visitas {\r\n    font-size: 20px;\r\n    font-weight: bold;\r\n    margin-top: 20px;\r\n}\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "##### **JavaScript (script.js):**"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "// Guía de estilo de Airbnb: Usamos const para valores que no cambiarán\r\nconst visitasElement = document.getElementById(\"visitas\");\r\n\r\n// Obtener las visitas del localStorage\r\nlet visitas = localStorage.getItem(\"visitas\");\r\n\r\n// Si es la primera visita, inicializamos el contador\r\nif (!visitas) {\r\n    visitas = 0;\r\n}\r\n\r\n// Aumentar el contador y guardarlo en el localStorage\r\nvisitas++;\r\nlocalStorage.setItem(\"visitas\", visitas);\r\n\r\n// Mostrar el número de visitas en la página\r\nvisitasElement.innerHTML = `Número de visitas: ${visitas}`;\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Ejercicio 5: Calculadora Simple con Validación**\r\n\r\n#### **Descripción:**\r\nCrear una calculadora simple con las operaciones básicas (suma, resta, multiplicación y división).\r\n- Los resultados deben aparecer en la página web.\r\n- Validar que los campos de entrada sean números válidos y manejar errores con mensajes claros.\r\n\r\n#### **Solución:**\r\n\r\n##### **HTML:**\r\n\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "<!DOCTYPE html>\r\n<html lang=\"es\">\r\n<head>\r\n    <meta charset=\"UTF-8\">\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n    <title>Calculadora Simple</title>\r\n    <link rel=\"stylesheet\" href=\"styles.css\">\r\n</head>\r\n<body>\r\n    <h1>Calculadora Simple</h1>\r\n    <input type=\"number\" id=\"num1\" placeholder=\"Número 1\">\r\n    <input type=\"number\" id=\"num2\" placeholder=\"Número 2\">\r\n    <button onclick=\"calcular('suma')\">Sumar</button>\r\n    <button onclick=\"calcular('resta')\">Restar</button>\r\n    <button onclick=\"calcular('multiplicar')\">Multiplicar</button>\r\n    <button onclick=\"calcular('dividir')\">Dividir</button>\r\n\r\n    <p id=\"resultado\"></p>\r\n    <script src=\"script.js\"></script>\r\n</body>\r\n</html>\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "##### **CSS (styles.css):**"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "body {\r\n    font-family: Arial, sans-serif;\r\n    text-align: center;\r\n    padding: 20px;\r\n}\r\n\r\ninput, button {\r\n    padding: 10px;\r\n    margin: 5px;\r\n}\r\n\r\nbutton {\r\n    background-color: #4CAF50;\r\n    color: white;\r\n}\r\n\r\nbutton:hover {\r\n    background-color: #45a049;\r\n}\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "##### **JavaScript (script.js):**"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "// Función para realizar las operaciones\r\nfunction calcular(operacion) {\r\n    const num1 = parseFloat(document.getElementById(\"num1\").value);\r\n    const num2 = parseFloat(document.getElementById(\"num2\").value);\r\n    const resultadoElement = document.getElementById(\"resultado\");\r\n\r\n    // Validación: Verificamos si los números son válidos\r\n    if (isNaN(num1) || isNaN(num2)) {\r\n        resultadoElement.innerHTML = \"Por favor, ingresa números válidos.\";\r\n        return;\r\n    }\r\n\r\n    let resultado;\r\n\r\n    switch (operacion) {\r\n        case 'suma':\r\n            resultado = num1 + num2;\r\n            break;\r\n        case 'resta':\r\n            resultado = num1 - num2;\r\n            break;\r\n        case 'multiplicar':\r\n            resultado = num1 * num2;\r\n            break;\r\n        case 'dividir':\r\n            if (num2 === 0) {\r\n                resultadoElement.innerHTML = \"No se puede dividir por cero.\";\r\n                return;\r\n            }\r\n            resultado = num1 / num2;\r\n            break;\r\n        default:\r\n            resultadoElement.innerHTML = \"Operación no válida.\";\r\n            return;\r\n    }\r\n\r\n    resultadoElement.innerHTML = `Resultado: ${resultado}`;\r\n}\r\n"
+            ],
+            "outputs": []
+        }
+    ]
+}

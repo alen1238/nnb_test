@@ -1,0 +1,74 @@
+{
+    "cells": [
+        {
+            "language": "markdown",
+            "source": [
+                "### **Ejercicio 1: Crear una Página de Portafolio Personal**\r\n\r\n#### **Descripción:**\r\nCrea una página HTML que sirva como portafolio personal. La página debe tener:\r\n- Un encabezado con el nombre y profesión del usuario.\r\n- Una sección con un breve párrafo introductorio sobre el usuario.\r\n- Una lista de habilidades (por ejemplo: HTML, CSS, JavaScript, etc.).\r\n- Estilo con CSS para hacer que la página se vea profesional.\r\n- Usa JavaScript para mostrar un mensaje de bienvenida personalizado que dependa de la hora del día (por ejemplo: \"Buenos días\", \"Buenas tardes\", \"Buenas noches\").\r\n\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Ejercicio 2: Formulario de Contacto con Validación de Campos**\r\n\r\n#### **Descripción:**\r\nCrea un formulario de contacto que incluya:\r\n- Nombre (campo obligatorio).\r\n- Correo electrónico (campo obligatorio y validación de formato).\r\n- Mensaje (campo obligatorio).\r\n- Usa CSS para darle estilo al formulario.\r\n- Usa JavaScript para validar los campos antes de enviar el formulario, y muestra un mensaje de error si algún campo está vacío o tiene formato incorrecto."
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Ejercicio 3: Crear una Galería de Imágenes con Función de Lightbox**\r\n\r\n#### **Descripción:**\r\nCrea una galería de imágenes en la que cada imagen al hacer clic abra una versión ampliada de la misma en una vista de \"lightbox\".\r\n- La galería debe ser responsiva.\r\n- Usa JavaScript para implementar la funcionalidad de apertura y cierre del lightbox.\r\n- Aplica un estilo adecuado con CSS.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Ejercicio 4: Contador de Visitas**\r\n\r\n#### **Descripción:**\r\nCrear una página que cuente la cantidad de veces que se ha visitado.\r\n- Guarda el número de visitas en el almacenamiento local del navegador (`localStorage`).\r\n- Muestra el número de visitas en un área de la página.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Ejercicio 5: Calculadora Simple con Validación**\r\n\r\n#### **Descripción:**\r\nCrear una calculadora simple con las operaciones básicas (suma, resta, multiplicación y división).\r\n- Los resultados deben aparecer en la página web.\r\n- Validar que los campos de entrada sean números válidos y manejar errores con mensajes claros.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "---"
+            ],
+            "outputs": []
+        }
+    ]
+}

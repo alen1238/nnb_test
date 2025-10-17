@@ -1,0 +1,11 @@
+{
+    "cells": [
+        {
+            "language": "markdown",
+            "source": [
+                "## **Material de Apoyo**\r\n- **Documentación oficial:**\r\n  - [Guía de CSS Flexbox en MDN](https://developer.mozilla.org/es/docs/Web/CSS/CSS_Flexible_Box_Layout)\r\n  - [Guía de CSS Grid en MDN](https://developer.mozilla.org/es/docs/Web/CSS/CSS_Grid_Layout)\r\n  - [Documentación de TypeScript](https://www.typescriptlang.org/docs/)\r\n- **Buenas prácticas:**\r\n  - Airbnb JavaScript Style Guide.\r\n  - OWASP Secure Coding Practices.\r\n"
+            ],
+            "outputs": []
+        }
+    ]
+}

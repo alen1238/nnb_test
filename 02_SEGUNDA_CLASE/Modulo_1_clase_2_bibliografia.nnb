@@ -1,0 +1,18 @@
+{
+    "cells": [
+        {
+            "language": "markdown",
+            "source": [
+                "## **Referencias sobre variables, tipos de datos, operadores y funciones en JavaScript**\r\n\r\n1. **Mozilla Developer Network (MDN)** - Es una referencia confiable y profunda para explorar las bases de JavaScript, incluyendo tipos de datos, variables, operadores y funciones. [Explora más aquí](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types).\r\n2. **JavaScript.info** - Ofrece una explicación detallada de los conceptos básicos de JavaScript con ejemplos prácticos y claridad conceptual. [Visítalo aquí](https://es.javascript.info/).\r\n\r\n### **Calidad de código en JavaScript:**\r\n1. **Guía de estilo de JavaScript de Airbnb** - Es un estándar reconocido internacionalmente que cubre las mejores prácticas para escribir código limpio y mantenible en JavaScript. [Accede aquí](https://github.com/airbnb/javascript).\r\n2. **Clean Code en JavaScript** (Dev.to) - Artículos sobre cómo aplicar los principios de código limpio adaptados a JavaScript. [Explora el artículo](https://dev.to/) (usa el buscador con \"Clean Code JavaScript\").\r\n\r\n### **Seguridad de código en JavaScript:**\r\n1. **OWASP Secure Coding Practices** - La lista de OWASP proporciona consejos de seguridad relevantes, especialmente aplicables a JavaScript y aplicaciones web. [Más información aquí](https://owasp.org/).\r\n2. **Node.js Security Guide** - Para proyectos JavaScript con Node.js, esta guía aborda prácticas seguras de programación. [Visítalo aquí](https://nodejs.dev/learn).\r\n\r\n### **Mejores prácticas de programación en JavaScript:**\r\n1. **Google JavaScript Style Guide** - Una guía de estilo sólida que incluye prácticas recomendadas de desarrollo en JavaScript. [Consúltala aquí](https://google.github.io/styleguide/jsguide.html).\r\n2. **Eloquent JavaScript** - Este libro en línea cubre desde lo básico hasta conceptos avanzados, promoviendo prácticas de programación elegantes y eficientes. [Consulta el libro](https://eloquentjavascript.net/).\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "## **Buenas Prácticas Internacionales**\r\n1. **Adoptar un Linter (ESLint):**\r\n   - Identifica errores y asegura consistencia.\r\n2. **Seguir Convenciones (Airbnb Style Guide):**\r\n   - Usa guías estándar para nombrar variables, funciones y estructuras.\r\n3. **Evitar Globales:**\r\n   - Siempre encapsula tu código en funciones o módulos.\r\n4. **Usar const y let:**\r\n   - Evita `var` por problemas de alcance.\r\n5. **Dividir el Código:**\r\n   - Usa funciones modulares y organiza en archivos.\r\n\r\n---\r\n"
+            ],
+            "outputs": []
+        }
+    ]
+}

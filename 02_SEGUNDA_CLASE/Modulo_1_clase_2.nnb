@@ -1,0 +1,277 @@
+{
+    "cells": [
+        {
+            "language": "markdown",
+            "source": [
+                "# **Clase 2**\r\n# **Fundamentos de JavaScript.** \r\n## Variables, tipos de datos, operadores y funciones básicas\r\n\r\n### **Duración: 2 horas**\r\n### **Temas:**\r\n1. Variables en JavaScript\r\n2. Tipos de datos\r\n3. Operadores\r\n4. Funciones básicas\r\n5. Ejercicios prácticos orientados al entorno empresarial\r\n6. Buenas prácticas de desarrollo de software\r\n\r\n---\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "## **1. Variables en JavaScript**\r\n### **Definición:**\r\nUna variable es un contenedor que almacena información que puede ser utilizada y modificada durante la ejecución de un programa.\r\n\r\n### **Tipos de Declaración:**\r\n- **`var`**: Declaración global o de ámbito funcional (obsoleta).\r\n- **`let`**: Alcance bloque (recomendado para la mayoría de los casos).\r\n- **`const`**: Declaración de constantes (valores que no cambian).\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "var totalVentas = 5000;\r\nlet empresa = \"TechCorp\";\r\nconst tasaIVA = 0.19;"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Buenas Prácticas:**\r\n- Usar `const` para valores constantes.\r\n- Usar `let` en lugar de `var` para evitar problemas de alcance.\r\n- Nombrar variables con sentido y en **camelCase**.\r\n\r\n---\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "## **2. Tipos de Datos en JavaScript**\r\n### **Tipos Primitivos:**\r\n1. **String:** Cadenas de texto (`\"Hola Mundo\"`).\r\n2. **Number:** Números (`42`, `3.14`).\r\n3. **Boolean:** Valores lógicos (`true`, `false`).\r\n4. **Undefined:** Valor no definido.\r\n5. **Null:** Valor intencionalmente vacío.\r\n6. **Symbol:** Identificador único.\r\n\r\n### **Tipos de Datos Referenciados:**\r\n1. **Object:** Estructuras complejas (objetos, arreglos, funciones).\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "let nombre = \"Ana\"; // String\r\nlet edad = 30;      // Number\r\nlet activo = true;  // Boolean\r\nlet departamento;   // Undefined\r\nlet proyecto = null; // Null"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Buenas Prácticas:**\r\n- Usar `typeof` para validar tipos de datos.\r\n- Declarar valores iniciales para evitar `undefined` cuando sea posible.\r\n\r\n---\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "## **3. Operadores en JavaScript**\r\n### **Tipos Principales:**\r\n\r\n#### **1. Operadores Aritméticos:**\r\n- Suma: `+`\r\n- Resta: `-`\r\n- Multiplicación: `*`\r\n- División: `/`\r\n- Módulo: `%`\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "let subtotal = 1000;\r\nlet iva = subtotal * 0.19;\r\nlet total = subtotal + iva;"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### **2. Operadores de Comparación:**\r\n- Igualdad: `==`, `===`\r\n- Diferencia: `!=`, `!==`\r\n- Mayor/Menor: `>`, `<`, `>=`, `<=`\r\n\r\n#### **3. Operadores Lógicos:**\r\n- AND: `&&`\r\n- OR: `||`\r\n- NOT: `!`\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "if (total > 1000 && clienteActivo) {\r\n    console.log(\"El cliente es VIP\");\r\n  }  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Buenas Prácticas:**\r\n- Usar `===` y `!==` para evitar errores de coerción.\r\n- Priorizar la claridad al combinar operadores lógicos.\r\n\r\n---\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "## **4. Funciones Básicas en JavaScript**\r\n### **Definición:**\r\nBloques de código reutilizables que realizan una tarea específica.\r\n\r\n### **Declaración de Funciones:**\r\n1. **Funciones Declarativas:**\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "function calcularIVA(subtotal) {\r\n  const iva = subtotal * 0.19;\r\n  console.log(`El IVA calculado para un subtotal de ${subtotal} es ${iva}`);\r\n  return;\r\n}\r\n\r\ncalcularIVA(100);"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "**Nota:**\r\n\r\nImportante el uso del \"backtick\" o acento grave (`) (ALT+96) para insertar variables dentro del console.log"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "**Cuándo usarlas:**\r\n- Si necesitas una **función reutilizable** con un nombre descriptivo que sea fácil de identificar en todo el código.\r\n- Cuando trabajas en proyectos grandes donde la claridad del propósito de la función es importante.\r\n- Cuando la función necesita acceso dinámico al objeto `this` (especialmente en clases o programación orientada a objetos).\r\n\r\n**Ventajas:**\r\n- Son más fáciles de identificar en el depurador o en el rastreo de errores, ya que tienen un nombre.\r\n- Perfectas para tareas complejas o cuando necesitas un contexto más claro.\r\n- Soportan **hoisting** (pueden ser usadas antes de su declaración en el código).\r\n---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "2. **Funciones Anónimas**"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "Función anónima"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "const calcularIVA = function(subtotal) {\r\n    const iva = subtotal * 0.19;\r\n    console.log(`El IVA calculado para un subtotal de ${subtotal} es ${iva}`);\r\n    return;\r\n  };\r\n  \r\n  // Llamada de prueba\r\n  calcularIVA(100);\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "**Cuándo usarlas:**\r\n- Si deseas asignar la función a una variable o pasarla como argumento a otra función (por ejemplo, callbacks).\r\n- Cuando no necesitas un nombre porque su uso está limitado a un contexto específico.\r\n\r\n**Ventajas:**\r\n- Son útiles en casos como callbacks o funciones que no necesitan ser reutilizadas fuera de su contexto inmediato.\r\n- Puedes almacenarlas en variables, lo que te permite usarlas en composiciones funcionales.\r\n\r\n**Desventajas:**\r\n- No son tan fáciles de identificar en el depurador (especialmente si la variable no tiene un nombre descriptivo).\r\n- No soportan hoisting.\r\n\r\n---\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "**3. Arrow Functions**"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "Instalar la extensión: Arrow Function Snippets\r\n\r\nDisponible en: https://marketplace.visualstudio.com/items?itemName=deinsoftware.arrow-function-snippets"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "const calcularIVA = (subtotal) => {\r\n    const iva = subtotal * 0.19;\r\n    console.log(`El IVA calculado para un subtotal de ${subtotal} es ${iva}`);\r\n    return iva;\r\n  };\r\n  \r\n  // Llamada de prueba\r\n  calcularIVA(100);\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "**Cuándo usarlas:**\r\n- En funciones **cortas** o expresiones **simples**.\r\n- Cuando no necesitas un contexto propio de `this` (porque las arrow functions heredan el `this` del entorno donde fueron definidas).\r\n- Para funciones como callbacks, métodos en **funcionalidades de array** (`map`, `filter`, `reduce`), y otros casos donde la sintaxis corta mejora la legibilidad.\r\n\r\n**Ventajas:**\r\n- Más concisas y fáciles de escribir, especialmente para funciones cortas.\r\n- No crean su propio contexto de `this`, lo cual es útil en casos como el manejo de clases o métodos que usan closures.\r\n- Perfectas para uso con programación funcional.\r\n\r\n**Desventajas:**\r\n- Pueden volverse ilegibles si manejas lógica compleja dentro de ellas.\r\n- No puedes usarlas como funciones generadoras (`function*`).\r\n- No soportan `arguments` como una función normal.\r\n\r\n---\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Buenas Prácticas:**\r\n- Escribir funciones pequeñas y específicas.\r\n- Documentar qué hace cada función.\r\n- Usar nombres significativos para parámetros y funciones.\r\n\r\n---\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "## **5. Ejercicios Prácticos**\r\n\r\n### **Ejercicio 1: Cálculo del IVA**\r\nEscribe una función que calcule el IVA y el total de una factura.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "Funcion declarativa"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "function calcularFactura(subtotal) {\r\n    const iva = subtotal * 0.19;\r\n    const total = subtotal + iva;\r\n    console.log(`Subtotal: ${subtotal}, IVA: ${iva}, Total: ${total}`);\r\n    return { subtotal, iva, total };\r\n  }\r\n  \r\n  // Llamada de prueba\r\n  calcularFactura(100); \r\n  // Salida: Subtotal: 100, IVA: 19, Total: 119\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "Funcion Anónima"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "const calcularFactura = function(subtotal) {\r\n    const iva = subtotal * 0.19;\r\n    const total = subtotal + iva;\r\n    console.log(`Subtotal: ${subtotal}, IVA: ${iva}, Total: ${total}`);\r\n    return { subtotal, iva, total };\r\n  };\r\n  \r\n  // Llamada de prueba\r\n  calcularFactura(100);\r\n  // Salida: Subtotal: 100, IVA: 19, Total: 119\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "Arrow Function"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "const calcularFactura = (subtotal) => {\r\n    const iva = subtotal * 0.19;\r\n    const total = subtotal + iva;\r\n    console.log(`Subtotal: ${subtotal}, IVA: ${iva}, Total: ${total}`);\r\n    return { subtotal, iva, total };\r\n  };\r\n  \r\n  // Llamada de prueba\r\n  calcularFactura(100);\r\n  // Salida: Subtotal: 100, IVA: 19, Total: 119\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Ejercicio 2: Filtrar Clientes Activos**\r\nCrea una función que reciba una lista de clientes y devuelva solo los activos.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "Función normal"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "const clientes = [\r\n    { nombre: \"Ana\", activo: true },\r\n    { nombre: \"Juan\", activo: false },\r\n    { nombre: \"Luis\", activo: true },\r\n  ];\r\n  \r\n  function filtrarClientesActivos(clientes) {\r\n    const activos = clientes.filter(function(cliente) {\r\n      return cliente.activo;\r\n    });\r\n    return activos;\r\n  }\r\n  \r\n  // Solución\r\n  console.log(filtrarClientesActivos(clientes));\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "Funcion anónima"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "const filtrarClientesActivos = function(clientes) {\r\n    return clientes.filter(function(cliente) {\r\n      return cliente.activo;\r\n    });\r\n  };\r\n  \r\n  // Ejemplo de uso\r\n  console.log(filtrarClientesActivos(clientes));\r\n  // Salida: [ { nombre: 'Juan', activo: true }, { nombre: 'Luis', activo: true } ]\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "Arrow function"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "const filtrarClientesActivos = (clientes) => clientes.filter(cliente => cliente.activo);\r\n\r\n// Ejemplo de uso\r\nconsole.log(filtrarClientesActivos(clientes));\r\n// Salida: [ { nombre: 'Juan', activo: true }, { nombre: 'Luis', activo: true } ]\r\n"
+            ],
+            "outputs": []
+        }
+    ]
+}

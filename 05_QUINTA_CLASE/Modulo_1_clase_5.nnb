@@ -1,0 +1,263 @@
+{
+    "cells": [
+        {
+            "language": "markdown",
+            "source": [
+                "# **Clase 5**\r\n## **Manipulación del DOM con JavaScript**"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "---\r\n\r\n### **Objetivos de la clase**\r\n1. Comprender qué es el DOM (Document Object Model) y su relación con los navegadores web.\r\n2. Aprender cómo acceder a los elementos del DOM mediante JavaScript.\r\n3. Manipular el contenido y los estilos de los elementos del DOM.\r\n4. Agregar, eliminar y modificar nodos dentro del DOM.\r\n5. Utilizar eventos para interactuar con los elementos del DOM.\r\n\r\n---\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Estructura de la clase:**\r\n\r\n#### **Primera hora: Teoría y ejemplos prácticos**\r\n\r\n##### **1. Introducción al DOM (15 minutos)**\r\n   - **Qué es el DOM**: El DOM es una representación estructural de los elementos de una página web. Es un modelo de objetos que el navegador crea para que el lenguaje JavaScript pueda interactuar con él.\r\n   - **Relación entre HTML y DOM**: Cuando el navegador carga un documento HTML, crea un modelo de objetos basado en el contenido HTML, lo que permite modificar, agregar o eliminar elementos de la página en tiempo real con JavaScript.\r\n   - **Estructura del DOM**: Explicar cómo está estructurado el DOM con nodos, árboles y cómo JavaScript puede navegar por ellos.\r\n     - **Ejemplo**:\r\n       - Documento HTML se convierte en una estructura jerárquica, donde el `<html>` es el nodo raíz, y los elementos como `<head>`, `<body>`, `<div>`, etc., son nodos hijos.\r\n\r\n##### **2. Accediendo al DOM (15 minutos)**\r\n   - **Métodos de acceso a elementos del DOM**:\r\n     - `document.getElementById()`\r\n     - `document.getElementsByClassName()`\r\n     - `document.getElementsByTagName()`\r\n     - `document.querySelector()` (más moderno y flexible)\r\n     - `document.querySelectorAll()` (para seleccionar múltiples elementos)\r\n   - **Ejemplo práctico**: Selección de un párrafo y cambiar su contenido.\r\n   - **Buenas prácticas**: Usar `querySelector()` y `querySelectorAll()` siempre que sea posible para un código más limpio y legible.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "##### **Cómo usar `querySelector()`**\r\n\r\nEl método `querySelector()` en JavaScript se usa para seleccionar el **primer** elemento del DOM que coincida con un selector CSS especificado. Es muy útil cuando necesitas manipular elementos de una página web con JavaScript, es decir, puedes cambiar sus propiedades, modificar su contenido, agregar o quitar clases, manejar eventos y mucho más.\r\n\r\nPuedes seleccionar elementos con los mismos selectores que usarías en CSS:\r\n\r\n1. **Por etiqueta** (`tag`):\r\n   ```javascript\r\n   let parrafo = document.querySelector(\"p\"); // Primer `<p>` en el documento\r\n   ```\r\n\r\n2. **Por clase** (`.`):\r\n   ```javascript\r\n   let caja = document.querySelector(\".caja\"); // Primer elemento con clase \"caja\"\r\n   ```\r\n\r\n3. **Por ID** (`#`):\r\n   ```javascript\r\n   let boton = document.querySelector(\"#miBoton\"); // Elemento con id \"miBoton\"\r\n   ```\r\n\r\n4. **Selectores combinados**:\r\n   ```javascript\r\n   let item = document.querySelector(\"ul li\"); // Primer `<li>` dentro de un `<ul>`\r\n   ```\r\n\r\n---\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "**Ejemplo de código**:\r\n\r\nCódigo JavaScript: scritp.js"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "// Seleccionar el primer elemento con clase \"parrafo\"\r\nconst parrafo = document.querySelector(\".parrafo\");\r\nparrafo.innerText = \"Nuevo texto dentro del párrafo.\";\r\n\r\n//innerText: Para modificar el texto de un elemento\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "Código HTML:  index.html\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "<!DOCTYPE html>\r\n<html lang=\"es\">\r\n  <head>\r\n    <meta charset=\"UTF-8\" />\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\r\n    <title>Ejemplo querySelector</title>\r\n  </head>\r\n\r\n  <body>\r\n    <p class=\"parrafo\">Texto original dentro del párrafo.</p>\r\n\r\n    <script src=\"/script.js\"></script>\r\n    \r\n  </body>\r\n</html>\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "##### **3. Manipulando el contenido del DOM (15 minutos)**\r\n   - **Cambiar el contenido de un elemento**: Usando `innerText` o `innerHTML` (aunque `innerHTML` debe ser usado con precaución debido a riesgos de inyección de código).\r\n   - **Cambiar atributos de un elemento**: Utilizando `setAttribute()` y `getAttribute()`.\r\n   - **Ejemplo práctico**: Modificar el contenido de un `div` y cambiar su atributo `src` de una imagen.\r\n\r\n\r\n##### **Diferencias entre `innerText`, `textContent` e `innerHTML`**\r\n| Propiedad      | ¿Qué hace? |\r\n|---------------|------------|\r\n| `innerText`   | Muestra solo el texto visible (no incluye texto oculto con `display: none`). |\r\n| `textContent` | Muestra **todo** el texto, incluso si está oculto con CSS. |\r\n| `innerHTML`   | Puede incluir **código HTML**, permitiendo etiquetas dentro del contenido. |\r\n\r\n---\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "**Ejemplo de código**:\r\n\r\nCódigo JavaScript: scritp.js"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "// Cambiar el contenido del div usando querySelector\r\n\r\nfunction cambiarContenido() {\r\n    const div = document.querySelector(\"#miDiv\");\r\n    div.innerHTML = \"<h2>Este es el nuevo contenido</h2>\";\r\n  }\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "Código HTML:  index.html"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "<!DOCTYPE html>\r\n<html lang=\"es\">\r\n<head>\r\n    <meta charset=\"UTF-8\">\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n    <title>Ejemplo de innerHTML</title>\r\n</head>\r\n<body>\r\n\r\n    <div id=\"miDiv\">\r\n        <p>Este es el contenido original</p>\r\n    </div>\r\n\r\n    <button onclick=\"cambiarContenido()\">Cambiar Contenido</button>\r\n\r\n    <script src=\"/script.js\"></script>\r\n    \r\n</body>\r\n</html>\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "##### **4. Modificando estilos del DOM (15 minutos)**\r\n   - **Uso de `style` para modificar el CSS**: Cambiar estilos directamente desde JavaScript.\r\n   - **Ejemplo práctico**: Cambiar el color de fondo de un `div` al hacer clic en un botón.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "**Ejemplo de código**:\r\n\r\nCódigo JavaScript: scritp.js"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "// Cambiar el contenido del div usando querySelector\r\n\r\nfunction cambiarContenido() {\r\n    const div = document.querySelector(\"#miDiv\");\r\n    div.innerHTML = \"<h2>Este es el nuevo contenido</h2>\";\r\n    div.style.backgroundColor = \"lightblue\";\r\n  }\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "##### **5. Agregar y eliminar elementos del DOM (20 minutos)**\r\n   - **Crear nuevos elementos**: Usando `document.createElement()`.\r\n   - **Agregar elementos al DOM**: Usando `appendChild()` y `insertBefore()`.\r\n   - **Eliminar elementos del DOM**: Usando `removeChild()` y `parentNode.removeChild()`.\r\n   - **Ejemplo práctico**: Crear un nuevo `div`, agregarlo a un contenedor y luego eliminarlo.\r\n\r\n\r\n\r\n| **Acción** | **Método** | **Descripción** | **Ejemplo de Código** |\r\n|-----------|------------|----------------|--------------------|\r\n| **Crear nuevos elementos** | `document.createElement(\"etiqueta\")` | Crea un nuevo elemento en el DOM sin agregarlo aún. | ```javascript let nuevoDiv = document.createElement(\"div\"); nuevoDiv.textContent = \"Soy un nuevo div\"; ``` |\r\n| **Agregar elementos al DOM** | `parent.appendChild(nuevoElemento)` | Agrega un elemento al final de un contenedor existente. | ```javascript let contenedor = document.querySelector(\"#contenedor\"); contenedor.appendChild(nuevoDiv); ``` |\r\n| **Insertar elementos antes de otro** | `parent.insertBefore(nuevoElemento, referencia)` | Inserta un elemento antes de otro dentro del mismo contenedor. | ```javascript let referencia = document.querySelector(\"#referencia\"); contenedor.insertBefore(nuevoDiv, referencia); ``` |\r\n| **Eliminar elementos del DOM** | `parent.removeChild(elemento)` | Elimina un elemento hijo de su contenedor. | ```javascript contenedor.removeChild(nuevoDiv); ``` |\r\n| **Otra forma de eliminar elementos** | `elemento.parentNode.removeChild(elemento)` | Elimina un elemento sin referenciar directamente al contenedor. | ```javascript nuevoDiv.parentNode.removeChild(nuevoDiv); ``` |\r\n\r\n\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "**Ejemplo de código**:\r\n\r\nCódigo JavaScript: scritp.js"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "let nuevoDiv;\r\n\r\nfunction crearElemento() {\r\n  nuevoDiv = document.createElement(\"div\");\r\n  nuevoDiv.textContent = \"Soy un nuevo div\";\r\n  nuevoDiv.style.padding = \"10px\";\r\n  nuevoDiv.style.border = \"2px solid black\";\r\n  document.querySelector(\"#contenedor\").appendChild(nuevoDiv);\r\n}\r\n\r\nfunction eliminarElemento() {\r\n  if (nuevoDiv) {\r\n    nuevoDiv.parentNode.removeChild(nuevoDiv);\r\n    nuevoDiv = null; // Evita intentos de eliminarlo dos veces\r\n  } else {\r\n    alert(\"No hay un div para eliminar.\");\r\n  }\r\n}\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "Código HTML:  index.html"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "<!DOCTYPE html>\r\n<html lang=\"es\">\r\n  <head>\r\n    <meta charset=\"UTF-8\" />\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\r\n    <title>Manipulación del DOM</title>\r\n  </head>\r\n  <body>\r\n\r\n    <div id=\"contenedor\">\r\n      <p id=\"referencia\">Elemento de referencia</p>\r\n    </div>\r\n\r\n    <button onclick=\"crearElemento()\">Crear Elemento</button>\r\n\r\n    <button onclick=\"eliminarElemento()\">Eliminar Elemento</button>\r\n\r\n    <script src=\"/script.js\"></script>\r\n    \r\n  </body>\r\n</html>\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "##### **6. Eventos en el DOM (20 minutos)**\r\n   - **Escuchar eventos**: Uso de `addEventListener()` para escuchar eventos como `click`, `mouseover`, `keydown`, etc.\r\n   - **Ejemplo práctico**: Cambiar el texto de un botón al hacer clic.\r\n   - **Buenas prácticas**: Asegurarse de eliminar los escuchadores de eventos cuando ya no sean necesarios para evitar fugas de memoria.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "**Ejemplo de código**:\r\n\r\nCódigo JavaScript: scritp.js"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "function botonClicleado() {\r\n    const boton = document.querySelector(\"#miBoton\"); // Usamos querySelector\r\n  \r\n    boton.addEventListener(\"click\", function () {\r\n      alert(\"¡Botón clickeado!\");\r\n    });\r\n  }\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "Código HTML:  index.html"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "<!DOCTYPE html>\r\n<html lang=\"es\">\r\n  <head>\r\n    <meta charset=\"UTF-8\" />\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\r\n    <title>Evento Click en Botón</title>\r\n  </head>\r\n  <body>\r\n\r\n    <button id=\"miBoton\" onclick=\"botonClicleado()\">Haz clic aquí</button>\r\n\r\n    <script src=\"/script.js\"></script>\r\n    \r\n  </body>\r\n</html>\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "##### **7. Ejercicio práctico final (15 minutos)**\r\n   - **Descripción**: Crear una pequeña página con:\r\n     - Un encabezado y un párrafo.\r\n     - Un botón que al hacer clic cambie el color de fondo de la página.\r\n     - Un campo de texto donde el usuario pueda escribir algo y al presionar Enter, se agregue una nueva lista de elementos dinámicamente a la página.\r\n     - Un botón que permita eliminar el último elemento de la lista.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "**Ejemplo de código**:\r\n\r\nCódigo JavaScript: scritp.js"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "document.getElementById(\"cambiarColor\").addEventListener(\"click\", function () {\r\n    document.body.style.backgroundColor = \"lightblue\";\r\n  });\r\n  \r\n  document\r\n    .getElementById(\"agregarElemento\")\r\n    .addEventListener(\"click\", function () {\r\n      const inputTexto = document.getElementById(\"inputTexto\");\r\n      const nuevoElemento = document.createElement(\"li\");\r\n      nuevoElemento.textContent = inputTexto.value;\r\n      document.getElementById(\"lista\").appendChild(nuevoElemento);\r\n      inputTexto.value = \"\"; // Limpiar campo de texto\r\n    });\r\n  \r\n  document\r\n    .getElementById(\"eliminarElemento\")\r\n    .addEventListener(\"click\", function () {\r\n      const lista = document.getElementById(\"lista\");\r\n      if (lista.lastChild) {\r\n        lista.removeChild(lista.lastChild);\r\n      }\r\n    });\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "Código HTML:  index.html"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "<!DOCTYPE html>\r\n<html lang=\"es\">\r\n  <head>\r\n    <meta charset=\"UTF-8\" />\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\r\n    <title>Manipulación del DOM</title>\r\n  </head>\r\n  <body>\r\n    <h1>Manipulando el DOM</h1>\r\n    <p id=\"parrafo\">Este es un párrafo.</p>\r\n    <button id=\"cambiarColor\">Cambiar color</button>\r\n    <input type=\"text\" id=\"inputTexto\" />\r\n    <button id=\"agregarElemento\">Agregar Elemento</button>\r\n    <ul id=\"lista\"></ul>\r\n    <button id=\"eliminarElemento\">Eliminar Último Elemento</button>\r\n    <script src=\"script.js\"></script>\r\n  </body>\r\n</html>\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "##### **8. Revisión de código y mejores prácticas (10 minutos)**\r\n   - **Discusión de buenas prácticas**:\r\n     - **Evitar la manipulación directa de `innerHTML`** debido a problemas de seguridad como XSS.\r\n     - Usar **delegación de eventos** para manejar eventos en elementos dinámicos.\r\n     - **Limpiar los manejadores de eventos** cuando ya no se necesiten para evitar fugas de memoria.\r\n   - **Revisión de código en grupo**: Analizar el código de los ejercicios para asegurarse de que sigue las buenas prácticas.\r\n\r\n---\r\n"
+            ],
+            "outputs": []
+        }
+    ]
+}

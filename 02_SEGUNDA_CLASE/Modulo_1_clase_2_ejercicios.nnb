@@ -1,0 +1,214 @@
+{
+    "cells": [
+        {
+            "language": "markdown",
+            "source": [
+                "## **Ejercicios Prácticos**\r\n\r\n### **Ejercicios Básicos**\r\n\r\n#### **Ejercicio 1: Cálculo del IVA**\r\nEscribe una función que calcule el IVA y el total de una factura.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "function calcularFactura(subtotal) {\r\n    const iva = subtotal * 0.19;\r\n    const total = subtotal + iva;\r\n    return { iva, total };\r\n  }\r\n\r\n\r\n// Solución\r\nconst resultado = calcularFactura(1000);\r\nconsole.log(`IVA: ${resultado.iva}, Total: ${resultado.total}`);\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### **Explicación:** Se calcula el IVA como el 19% del subtotal, y luego se suma al subtotal para obtener el total.\r\n---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### **Ejercicio 2: Determinar si un número es par o impar**\r\nEscribe una función que determine si un número es par o impar.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "function esPar(numero) {\r\n    return numero % 2 === 0;\r\n  }\r\n  \r\n  // Solución\r\n  console.log(esPar(4)); // true\r\n  console.log(esPar(7)); // false\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### **Explicación:** Se usa el operador módulo (`%`) para verificar si el residuo de la división por 2 es 0.\r\n---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### **Ejercicio 3: Convertir una cadena a mayúsculas**\r\nCrea una función que tome una cadena y la convierta a mayúsculas.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "function convertirMayusculas(texto) {\r\n    return texto.toUpperCase();\r\n  }\r\n  \r\n  // Solución\r\n  console.log(convertirMayusculas(\"hola\")); // \"HOLA\"\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### **Explicación:** El método `toUpperCase()` convierte una cadena en letras mayúsculas.\r\n---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### **Ejercicio 4: Sumar dos números**\r\nEscribe una función que sume dos números y devuelva el resultado.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "function sumar(a, b) {\r\n    return a + b;\r\n  }\r\n  \r\n  // Solución\r\n  console.log(sumar(3, 5)); // 8\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### **Explicación:** Simplemente suma los dos parámetros y devuelve el resultado.\r\n---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### **Ejercicio 5: Validar una clave**\r\nEscribe una función que verifique si una clave tiene al menos 8 caracteres.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "function validarClave(clave) {\r\n    return clave.length >= 8;\r\n  }\r\n  \r\n  // Solución\r\n  console.log(validarClave(\"abc123\")); // false\r\n  console.log(validarClave(\"miClaveSegura\")); // true\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### **Explicación:** El método `length` verifica la longitud de la cadena.\r\n---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Ejercicios Intermedios**\r\n\r\n#### **Ejercicio 1: Filtrar Clientes Activos**\r\nCrea una función que reciba una lista de clientes y devuelva solo los activos.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "const clientes = [\r\n    { nombre: \"Ana\", activo: true },\r\n    { nombre: \"Juan\", activo: false },\r\n    { nombre: \"Luis\", activo: true },\r\n  ];\r\n  \r\n  const filtrarActivos = (clientes) => {\r\n    return clientes.filter(cliente => cliente.activo);\r\n  };\r\n  \r\n  // Solución\r\n  console.log(filtrarActivos(clientes));\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### **Explicación:** El método `filter` retorna un nuevo arreglo con los clientes cuyo campo `activo` sea `true`.\r\n---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### **Ejercicio 2: Crear un generador de ID**\r\nCrea una función que genere IDs únicos incrementales cada vez que se llame.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "function generadorID() {\r\n    let id = 0;\r\n    return function () {\r\n      id++;\r\n      return id;\r\n    };\r\n  }\r\n  \r\n  const nuevoID = generadorID();\r\n  console.log(nuevoID()); // 1\r\n  console.log(nuevoID()); // 2\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### **Explicación:** Se usa un closure para mantener el estado del ID entre llamadas.\r\n---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### **Ejercicio 3: Validar un email**\r\nCrea una función que verifique si un email tiene un formato válido.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "function validarEmail(email) {\r\n    const regex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\r\n    return regex.test(email);\r\n  }\r\n  \r\n  // Solución\r\n  console.log(validarEmail(\"test@correo.com\")); // true\r\n  console.log(validarEmail(\"testcorreo.com\")); // false\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### **Explicación:** Se usa una expresión regular para validar el formato.\r\n---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### **Ejercicio 4: Ordenar una lista de objetos por una propiedad**\r\nOrdena una lista de productos por precio de forma ascendente.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "const productos = [\r\n    { nombre: \"Producto A\", precio: 30 },\r\n    { nombre: \"Producto B\", precio: 20 },\r\n    { nombre: \"Producto C\", precio: 50 },\r\n  ];\r\n  \r\n  productos.sort((a, b) => a.precio - b.precio);\r\n  console.log(productos);\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### **Explicación:** El método `sort` organiza los objetos en base a la comparación de sus precios.\r\n---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### **Ejercicio 5: Contar palabras en un texto**\r\nCrea una función que cuente el número de palabras en una cadena.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "function contarPalabras(texto) {\r\n    return texto.split(\" \").length;\r\n  }\r\n  \r\n  // Solución\r\n  console.log(contarPalabras(\"Hola mundo desde JavaScript\")); // 4\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "**Explicación:** Se usa el método `split` para separar las palabras por espacios y luego se cuenta el largo del arreglo resultante.\r\n\r\n---\r\n"
+            ],
+            "outputs": []
+        }
+    ]
+}

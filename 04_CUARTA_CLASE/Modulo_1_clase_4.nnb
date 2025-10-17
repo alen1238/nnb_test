@@ -1,0 +1,263 @@
+{
+    "cells": [
+        {
+            "language": "markdown",
+            "source": [
+                "# **Clase 4**\r\n## **Introducción al HTML y CSS y la creación de interfaces básicas utilizando estructuras de control y bucles en JavaScript**\r\n\r\n### **Objetivos de la clase:**\r\n1. **Entender los conceptos básicos de HTML y CSS.**\r\n2. **Aprender a estructurar una página web con HTML y darle estilo con CSS.**\r\n3. **Introducir el uso de JavaScript para crear interactividad en la página web.**\r\n4. **Aplicar estructuras de control y bucles en JavaScript para manejar dinámicamente el contenido.**\r\n5. **Seguir buenas prácticas de código como las recomendaciones de la Guía de estilo de Airbnb y Clean Code.**\r\n6. **Implementar buenas prácticas de seguridad como las establecidas en OWASP Secure Coding Practices.**\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Estructura de la clase:**\r\n\r\n---\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Parte 1: Introducción a HTML (30 minutos)**\r\n\r\n#### **Objetivos:**\r\n- Explicar qué es HTML y para qué se usa.\r\n- Conocer las etiquetas básicas de HTML.\r\n- Crear una estructura de página sencilla.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### **Temas a tratar:**\r\n1. **¿Qué es HTML?**\r\n   - HTML (HyperText Markup Language) es el lenguaje de marcado utilizado para estructurar contenido en la web.\r\n\r\n2. **Estructura básica de un documento HTML:** El **DOM (Document Object Model)** \r\n   - Es una representación estructurada de un documento HTML, que permite a los lenguajes de programación, como **JavaScript**, acceder y manipular su contenido, estructura y estilos. Es una interfaz de programación que trata la página web como un árbol de nodos, donde cada elemento HTML es un nodo con propiedades y métodos. \r\n\r\n3. **Características del DOM**\r\n   * **Jerárquico**: Representa la estructura del documento como un árbol, donde los nodos padres contienen nodos hijos.\r\n   * **Dinamismo**: Permite modificar el contenido y la estructura del documento en tiempo de ejecución.\r\n   * **Estandarizado**: Está definido por la W3C y es compatible con la mayoría de los navegadores modernos.\r\n   * **Interfaz de programación**: Se accede mediante JavaScript a través de `document` y `window`.\r\n\r\n4. **Estructura del DOM**\r\nLa página HTML se convierte en un árbol con los siguientes nodos principales:\r\n\r\n```\r\nDocument\r\n ├── <html>\r\n │    ├── <head>\r\n │    │    ├── <title>\r\n │    │    ├── <meta>\r\n │    ├── <body>\r\n │         ├── <div>\r\n │         │    ├── <p>\r\n │         │    ├── <a>\r\n```\r\n\r\n\r\n5. **Algunas etiquetas**\r\n   * `<h1>`, `<p>`, `<a>`, `<img>`, `<ul>`, `<li>`, `<div>`, etc.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "3. **Creación de un documento HTML básico:**"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "<!DOCTYPE html>\r\n<html lang=\"es\">\r\n  <head>\r\n    <meta charset=\"UTF-8\">\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n    <title>Mi primera página</title>\r\n  </head>\r\n  <body>\r\n    <h1>Bienvenidos a mi página web</h1>\r\n    <p>Este es un párrafo de prueba.</p>\r\n    <ul>\r\n      <li>Elemento 1</li>\r\n      <li>Elemento 2</li>\r\n    </ul>\r\n  </body>\r\n</html>"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### **Ejercicio práctico:**\r\nCrear una página HTML que contenga un encabezado, un párrafo y una lista de al menos 3 elementos.\r\n\r\n---\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "<!DOCTYPE html>\r\n<html lang=\"es\">\r\n  <head>\r\n    <meta charset=\"UTF-8\">\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n    <title>Mi Página de Ejemplo</title>\r\n  </head>\r\n  <body>\r\n    <!-- Encabezado -->\r\n    <h1>Bienvenidos a mi Página Web</h1>\r\n\r\n    <!-- Párrafo -->\r\n    <p>Este es un párrafo de ejemplo. Aquí puedes escribir información introductoria sobre tu página web o cualquier otro contenido que desees.</p>\r\n\r\n    <!-- Lista -->\r\n    <ul>\r\n      <li>Primer elemento de la lista</li>\r\n      <li>Segundo elemento de la lista</li>\r\n      <li>Tercer elemento de la lista</li>\r\n    </ul>\r\n  </body>\r\n</html>\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Parte 2: Introducción a CSS (30 minutos)**\r\n\r\n#### **Objetivos:**\r\n- Explicar qué es CSS y su función.\r\n- Aplicar estilos básicos a un documento HTML.\r\n- Conocer selectores y propiedades comunes.\r\n\r\n#### **Temas a tratar:**\r\n1. **¿Qué es CSS?**\r\n   - CSS (Cascading Style Sheets) es el lenguaje usado para estilizar documentos HTML.\r\n\r\n2. **Sintaxis básica de CSS:**\r\n   - Selectores, propiedades y valores:\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "h1 {\r\n    color: blue;\r\n    font-size: 24px;\r\n  }\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "3. **Estilizar la página creada previamente:**"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "body {\r\n  background-color: aqua;\r\n  font-family: Arial, sans-serif;\r\n}\r\n\r\nh1 {\r\n  color: blue;\r\n}\r\n\r\np {\r\n  font-size: 16px;\r\n  color: #666;\r\n}\r\n\r\nul {\r\n  list-style-type: none;\r\n}\r\n\r\nli {\r\n  margin: 5px 0;\r\n}\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "**Inocorporar estilos a la página previa**"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "<link rel=\"stylesheet\" href=\"estilos.css\">"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### **Ejercicio práctico:**\r\nAñadir estilos CSS a la página HTML creada previamente, cambiando el fondo, los colores de los textos y el diseño de la lista.\r\n\r\n---\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "<!DOCTYPE html>\r\n<html lang=\"es\">\r\n  <head>\r\n    <meta charset=\"UTF-8\">\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n    <title>Mi Página de Ejemplo</title>\r\n    <!-- Enlace al archivo CSS -->\r\n    <link rel=\"stylesheet\" href=\"estilos.css\">\r\n  </head>\r\n  <body>\r\n    <!-- Encabezado -->\r\n    <h1>Bienvenidos a mi Página Web</h1>\r\n\r\n    <!-- Párrafo -->\r\n    <p>Este es un párrafo de ejemplo. Aquí puedes escribir información introductoria sobre tu página web o cualquier otro contenido que desees.</p>\r\n\r\n    <!-- Lista -->\r\n    <ul>\r\n      <li>Primer elemento de la lista</li>\r\n      <li>Segundo elemento de la lista</li>\r\n      <li>Tercer elemento de la lista</li>\r\n    </ul>\r\n  </body>\r\n</html>\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "Contenido de estilos.css:"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "/* Cambiar el fondo de la página */\r\nbody {\r\n    background-color: #f0f0f0; /* Fondo gris claro */\r\n    font-family: Arial, sans-serif; /* Fuente sans-serif */\r\n    color: #333; /* Color de texto oscuro */\r\n    margin: 0;\r\n    padding: 0;\r\n  }\r\n  \r\n  /* Estilo del encabezado (h1) */\r\n  h1 {\r\n    color: #4CAF50; /* Verde */\r\n    text-align: center; /* Centrar el texto */\r\n    margin-top: 20px;\r\n  }\r\n  \r\n  /* Estilo del párrafo (p) */\r\n  p {\r\n    color: #555; /* Gris oscuro */\r\n    font-size: 18px;\r\n    line-height: 1.6;\r\n    text-align: justify; /* Alinear el texto a la izquierda y justificar */\r\n    margin: 20px 50px;\r\n  }\r\n  \r\n  /* Estilo de la lista (ul) */\r\n  ul {\r\n    list-style-type: square; /* Cambiar los puntos de la lista por cuadrados */\r\n    margin: 0;\r\n    padding-left: 20px; /* Indentación */\r\n  }\r\n  \r\n  /* Estilo de cada ítem de la lista (li) */\r\n  li {\r\n    font-size: 16px;\r\n    margin: 10px 0;\r\n    color: #555; /* Color de texto para los ítems */\r\n  }\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Explicación de los estilos CSS:**\r\n1. **`body`:** Cambié el fondo a un color gris claro (`#f0f0f0`) y elegí una fuente sans-serif para todo el texto. También aseguré que no haya márgenes ni rellenos en el cuerpo de la página.\r\n2. **`h1`:** El color del encabezado es verde (`#4CAF50`), y el texto está centrado con un margen superior.\r\n3. **`p`:** El párrafo tiene un color gris oscuro (`#555`), un tamaño de fuente de 18px, y el texto está justificado. Además, se añadió un margen alrededor del párrafo.\r\n4. **`ul`:** La lista no usa los puntos estándar, sino que usa cuadrados (`square`). También se añadió un margen a la izquierda.\r\n5. **`li`:** Los elementos de la lista tienen un tamaño de fuente de 16px, un margen de 10px entre ellos y un color de texto gris oscuro (`#555`).\r\n\r\n---\r\n\r\n### **Instrucciones para implementar el ejercicio:**\r\n\r\n1. **Crea el archivo HTML:**\r\n   - Copia el código HTML proporcionado y guárdalo en un archivo llamado `index.html`.\r\n2. **Crea el archivo CSS:**\r\n   - Copia el código CSS y guárdalo en un archivo llamado `estilos.css`.\r\n3. **Asegúrate de que ambos archivos estén en la misma carpeta.**\r\n4. **Abre el archivo `index.html` en tu navegador.**\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Parte 3: Introducción a JavaScript y estructuras de control (30 minutos)**"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### **Objetivos:**\r\n- Introducir a JavaScript y su rol en la web.\r\n- Aprender sobre estructuras de control y bucles en JavaScript.\r\n- Aplicar JavaScript en la modificación de contenido HTML.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### **Temas a tratar:**\r\n1. **¿Qué es JavaScript?**\r\n   - JavaScript es un lenguaje de programación que permite agregar interactividad y lógica a las páginas web.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "2. **Estructuras de control:**\r\n   - Condicionales (`if`, `else`, `switch`)\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "const edad = 18;\r\nif (edad >= 18) {\r\n  console.log(\"Eres mayor de edad\");\r\n} else {\r\n  console.log(\"Eres menor de edad\");\r\n}\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "   - Bucles (`for`, `while`)"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "     // Bucle for\r\n     for (let i = 0; i < 5; i++) {\r\n        console.log(i);\r\n      }\r\n "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "     // Bucle while\r\n     let i = 0;\r\n     while (i < 5) {\r\n       console.log(i);\r\n       i++;\r\n     }\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "3. **Modificación de contenido HTML con JavaScript:**"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "document.getElementById(\"miTitulo\").innerHTML = \"¡Hola Mundo!\";"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### **Ejercicio práctico:**\r\nUsar JavaScript para modificar dinámicamente el contenido de la página HTML creada previamente. A saber:\r\n\r\n1. **Mostrar un mensaje dinámico** que dependa de la edad del usuario.\r\n2. **Generar dinámicamente una lista de 5 elementos** usando un bucle.\r\n\r\n\r\n---\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **1. Archivo HTML** (con enlace al archivo JS)\r\n\r\nPrimero, actualizamos el archivo HTML para enlazar el archivo JavaScript externo. Asegúrate de que el archivo JavaScript esté enlazado correctamente al final del cuerpo (`<body>`) para que se cargue después de los elementos HTML.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "<!DOCTYPE html>\r\n<html lang=\"es\">\r\n  <head>\r\n    <meta charset=\"UTF-8\">\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n    <title>Mi Página de Ejemplo</title>\r\n    <!-- Enlace al archivo CSS -->\r\n    <link rel=\"stylesheet\" href=\"estilos.css\">\r\n  </head>\r\n  <body>\r\n    <!-- Encabezado -->\r\n    <h1>Bienvenidos a mi Página Web</h1>\r\n\r\n    <!-- Párrafo donde se mostrará el mensaje dinámico -->\r\n    <p id=\"mensaje\"></p>\r\n\r\n    <!-- Lista donde se agregarán los elementos dinámicamente -->\r\n    <ul id=\"lista\"></ul>\r\n\r\n    <!-- Enlace al archivo JavaScript -->\r\n    <script src=\"script.js\"></script>\r\n  </body>\r\n</html>\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **2. Archivo CSS** (no cambia, pero lo incluyo aquí para referencia)\r\n\r\nEl archivo `estilos.css` sigue igual, como lo definimos previamente.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **3. Archivo JavaScript** (para agregar interactividad)\r\n\r\nAhora, vamos a crear el archivo `script.js` que contendrá el código JavaScript para realizar las tareas solicitadas.\r\n\r\n#### **Contenido de `script.js`:**\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "// Función para mostrar un mensaje dependiendo de la edad del usuario\r\nfunction mostrarMensajeEdad() {\r\n    const edad = prompt(\"¿Cuántos años tienes?\"); // Solicita la edad del usuario\r\n    \r\n    // Verifica si la edad es un número\r\n    if (isNaN(edad) || edad === \"\") {\r\n      document.getElementById(\"mensaje\").innerHTML = \"Por favor, ingresa una edad válida.\";\r\n    } else {\r\n      // Dependiendo de la edad, muestra un mensaje diferente\r\n      if (edad >= 18) {\r\n        document.getElementById(\"mensaje\").innerHTML = \"Eres mayor de edad.\";\r\n      } else {\r\n        document.getElementById(\"mensaje\").innerHTML = \"Eres menor de edad.\";\r\n      }\r\n    }\r\n  }\r\n  \r\n  // Función para generar dinámicamente una lista de 5 elementos\r\n  function generarLista() {\r\n    const lista = document.getElementById(\"lista\");\r\n    \r\n    // Usamos un bucle para crear 5 elementos en la lista\r\n    for (let i = 1; i <= 5; i++) {\r\n      const li = document.createElement(\"li\"); // Crea un nuevo elemento de lista\r\n      li.textContent = `Elemento ${i}`; // Define el texto del ítem\r\n      lista.appendChild(li); // Agrega el elemento de lista a la lista\r\n    }\r\n  }\r\n  \r\n  // Llamamos a las funciones cuando se cargue la página\r\n  mostrarMensajeEdad();\r\n  generarLista();\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Explicación del código JavaScript:**\r\n\r\n1. **Función `mostrarMensajeEdad`:**\r\n   - Usamos `prompt()` para pedir al usuario su edad.\r\n   - Luego, se valida si el valor ingresado es un número con `isNaN()`.\r\n   - Dependiendo de la edad, se actualiza el contenido del párrafo con el `id=\"mensaje\"` para mostrar un mensaje adecuado.\r\n\r\n2. **Función `generarLista`:**\r\n   - Utilizamos un bucle `for` para crear 5 elementos de lista (`<li>`).\r\n   - Cada elemento de la lista tiene un texto como `Elemento 1`, `Elemento 2`, etc.\r\n   - Los elementos se añaden a la lista (`<ul>`) con el `id=\"lista\"` utilizando `appendChild()`.\r\n\r\n3. **Llamada a las funciones:**\r\n   - Ambas funciones se llaman al final del script para que se ejecuten tan pronto como la página se haya cargado.\r\n\r\n---\r\n\r\n### **Instrucciones para implementar el ejercicio:**\r\n\r\n1. **Crea el archivo HTML:**\r\n   - Copia el código HTML proporcionado y guárdalo como `index.html`.\r\n   \r\n2. **Crea el archivo CSS:**\r\n   - Copia el código CSS y guárdalo como `estilos.css`.\r\n   \r\n3. **Crea el archivo JavaScript:**\r\n   - Copia el código JavaScript y guárdalo como `script.js`.\r\n\r\n4. **Estructura de carpetas:**\r\n   - Asegúrate de que todos los archivos estén en la misma carpeta:\r\n     - `index.html`\r\n     - `estilos.css`\r\n     - `script.js`\r\n   \r\n5. **Abrir la página en un navegador:**\r\n   - Abre `index.html` en un navegador.\r\n   - Deberías ver un mensaje que depende de la edad ingresada por el usuario y una lista con 5 elementos generados dinámicamente.\r\n\r\n### **Resumen del flujo:**\r\n1. El navegador carga el archivo HTML.\r\n2. El archivo HTML carga el archivo CSS para los estilos y el archivo JavaScript para la funcionalidad.\r\n3. El usuario ingresa su edad en un cuadro de diálogo `prompt()`, y se muestra un mensaje en la página dependiendo de la edad.\r\n4. Luego, el código genera una lista con 5 elementos en la página.\r\n"
+            ],
+            "outputs": []
+        }
+    ]
+}

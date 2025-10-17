@@ -1,0 +1,74 @@
+{
+    "cells": [
+        {
+            "language": "markdown",
+            "source": [
+                "## **Ejercicios Prácticos**\r\n\r\n### **Ejercicios Básicos**\r\n\r\n#### **Ejercicio 1: Cálculo del IVA**\r\nEscribe una función que calcule el IVA y el total de una factura.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### **Ejercicio 2: Determinar si un número es par o impar**\r\nEscribe una función que determine si un número es par o impar.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### **Ejercicio 3: Convertir una cadena a mayúsculas**\r\nCrea una función que tome una cadena y la convierta a mayúsculas.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### **Ejercicio 4: Sumar dos números**\r\nEscribe una función que sume dos números y devuelva el resultado.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### **Ejercicio 5: Validar una clave**\r\nEscribe una función que verifique si una clave tiene al menos 8 caracteres.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Ejercicios Intermedios**\r\n\r\n#### **Ejercicio 1: Filtrar Clientes Activos**\r\nCrea una función que reciba una lista de clientes y devuelva solo los activos.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### **Ejercicio 2: Crear un generador de ID**\r\nCrea una función que genere IDs únicos incrementales cada vez que se llame.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### **Ejercicio 3: Validar un email**\r\nCrea una función que verifique si un email tiene un formato válido.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### **Ejercicio 4: Ordenar una lista de objetos por una propiedad**\r\nOrdena una lista de productos por precio de forma ascendente.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### **Ejercicio 5: Contar palabras en un texto**\r\nCrea una función que cuente el número de palabras en una cadena.\r\n"
+            ],
+            "outputs": []
+        }
+    ]
+}

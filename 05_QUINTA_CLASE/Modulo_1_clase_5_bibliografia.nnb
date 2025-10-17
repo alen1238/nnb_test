@@ -1,0 +1,11 @@
+{
+    "cells": [
+        {
+            "language": "markdown",
+            "source": [
+                "### **Material adicional y recursos:**\r\n- **MDN Web Docs - Manipulación del DOM**:\r\n  - [DOM - MDN](https://developer.mozilla.org/es/docs/Web/API/Document_Object_Model)\r\n- **Guía de Estilo de JavaScript de Airbnb**:\r\n  - [Guía de estilo de Airbnb para JavaScript](https://github.com/airbnb/javascript)\r\n- **OWASP Secure Coding Practices**:\r\n  - [OWASP Secure Coding Practices](https://owasp.org/www-project-secure-coding-practices/)\r\n\r\n---\r\n"
+            ],
+            "outputs": []
+        }
+    ]
+}

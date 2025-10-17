@@ -1,0 +1,39 @@
+{
+    "cells": [
+        {
+            "language": "markdown",
+            "source": [
+                "### Ejercicio 1: **Diseño de una interfaz de aplicación empresarial con Flexbox**\r\n**Objetivo:** Crear un diseño de una página de inicio para una aplicación empresarial utilizando Flexbox.\r\n\r\n**Instrucciones:**\r\n1. Crea un archivo HTML con una estructura básica de página (header, main, sidebar, footer).\r\n2. Utiliza Flexbox para organizar el `header`, `sidebar`, y `main` en una disposición de 3 columnas.\r\n3. El `header` debe ocupar toda la parte superior de la página, el `sidebar` debe estar en el lado izquierdo y el `main` debe ocupar el espacio restante.\r\n4. Aplica un `footer` al final de la página con Flexbox.\r\n5. Asegúrate de que la interfaz sea adaptable para dispositivos móviles (usa media queries).\r\n\r\n**Mejores prácticas:**\r\n- Sigue la Guía de estilo de JavaScript de Airbnb para nombrar clases y variables.\r\n- Usa las mejores prácticas de seguridad en el HTML y CSS (por ejemplo, evita el uso de `!important`).\r\n---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### Ejercicio 2: **Creación de un sistema de navegación con Grid Layout**\r\n**Objetivo:** Desarrollar un sistema de navegación de una empresa utilizando CSS Grid Layout.\r\n\r\n**Instrucciones:**\r\n1. Crea una estructura de navegación que tenga un encabezado con un logo y un menú de navegación con enlaces (por ejemplo, \"Inicio\", \"Servicios\", \"Nosotros\", \"Contacto\").\r\n2. Utiliza CSS Grid para dividir la navegación en filas y columnas.\r\n3. Asegúrate de que el diseño sea flexible y responsive, adaptándose a pantallas pequeñas utilizando media queries.\r\n4. Añade hover effects en los enlaces de la barra de navegación.\r\n\r\n**Mejores prácticas:**\r\n- Escribe CSS modular y reutilizable.\r\n- Utiliza clases específicas para cada sección.\r\n---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### Ejercicio 3: **Aplicación de tipado en TypeScript: Gestión de productos**\r\n**Objetivo:** Implementar una clase en TypeScript para gestionar productos de una tienda.\r\n\r\n**Instrucciones:**\r\n1. Crea una clase `Producto` con las siguientes propiedades: `id`, `nombre`, `precio` y `cantidad`.\r\n2. Define un constructor para inicializar estos valores.\r\n3. Crea métodos para:\r\n   - Calcular el total de un producto (`precio * cantidad`).\r\n   - Mostrar un resumen de los detalles del producto.\r\n4. Utiliza tipos específicos para cada propiedad de la clase (e.g., `string`, `number`).\r\n5. Crea una instancia de la clase `Producto` y muestra los resultados de sus métodos.\r\n\r\n**Mejores prácticas:**\r\n- Usa el tipado fuerte en TypeScript para evitar errores de tipo.\r\n- Sigue Clean Code y OWASP Secure Coding Practices (evitar el uso de `any`).\r\n\r\n---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### Ejercicio 4: **Manipulación del DOM con JavaScript: Interacción de formulario**\r\n**Objetivo:** Crear un formulario para añadir productos a un carrito de compras y actualizar la visualización del carrito usando JavaScript.\r\n\r\n**Instrucciones:**\r\n1. Crea un formulario con campos para el nombre del producto, precio y cantidad.\r\n2. Al enviar el formulario, añade el producto al carrito de compras, mostrando una lista dinámica en la página.\r\n3. Usa JavaScript para actualizar la lista del carrito en el DOM sin recargar la página.\r\n4. Implementa una función para calcular el total del carrito.\r\n5. Asegúrate de que el formulario valide la entrada del usuario antes de añadir productos.\r\n\r\n**Mejores prácticas:**\r\n- Utiliza eventos de manera eficiente (`addEventListener`).\r\n- Asegúrate de validar las entradas de los usuarios antes de interactuar con el DOM.\r\n  \r\n---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### Ejercicio 5: **Estructuras de control y bucles en JavaScript: Descuentos por cantidad**\r\n**Objetivo:** Implementar un sistema de descuentos para clientes según la cantidad de productos que compren.\r\n\r\n**Instrucciones:**\r\n1. Crea una función que calcule el precio final de una compra con descuento, teniendo en cuenta la cantidad de productos comprados.\r\n2. Los descuentos aplican según la siguiente lógica:\r\n   - Si compra entre 1 y 5 productos, el descuento es del 5%.\r\n   - Si compra entre 6 y 10 productos, el descuento es del 10%.\r\n   - Si compra más de 10 productos, el descuento es del 15%.\r\n3. La función debe usar estructuras de control (if/else) y bucles (para calcular el precio total).\r\n4. Muestra el precio final con descuento en el navegador.\r\n\r\n**Mejores prácticas:**\r\n- Utiliza `const` y `let` para la declaración de variables, y evita `var`.\r\n- Sigue la Guía de estilo de JavaScript de Airbnb para las convenciones de nombres.\r\n---"
+            ],
+            "outputs": []
+        }
+    ]
+}

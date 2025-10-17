@@ -1,0 +1,221 @@
+{
+    "cells": [
+        {
+            "language": "markdown",
+            "source": [
+                "# **Clase 7**\r\n## **Fundamentos de TypeScript (Tipado y Clases)**\r\n---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### **1. Introducción a TypeScript (10 minutos)**\r\n\r\n**TypeScript** es un lenguaje de programación desarrollado por Microsoft que extiende **JavaScript** agregando **tipado estático** y características avanzadas de programación orientada a objetos.  \r\n\r\nEs un **superset de JavaScript**, lo que significa que **todo código JavaScript es válido en TypeScript**, pero además, TypeScript introduce mejoras que facilitan el mantenimiento, escalabilidad y robustez del código.  \r\n\r\n---\r\n\r\n## 🎯 **Principales Características de TypeScript**  \r\n\r\n✅ **Tipado Estático**: Permite definir tipos para evitar errores comunes en tiempo de ejecución.  \r\n✅ **Compilación a JavaScript**: TypeScript se transpila a JavaScript para ser ejecutado en cualquier navegador o entorno que soporte JS.  \r\n✅ **Compatibilidad con ES6/ESNext**: Soporta características modernas como `async/await`, `destructuración`, `spread/rest operators`, etc.  \r\n✅ **Interfaces y Tipos Personalizados**: Mejora la estructura y documentación del código.  \r\n✅ **Clases y Modificadores de Acceso**: Permite usar `public`, `private` y `protected` en clases.  \r\n✅ **Manejo de Errores en Tiempo de Compilación**: Detecta errores antes de ejecutar el código.  \r\n\r\n---\r\n\r\n## 🚀 **Beneficios de Usar TypeScript en el Mundo Empresarial**  \r\n\r\n✔ **Código más seguro**: Evita errores comunes gracias al tipado.  \r\n✔ **Mantenimiento más fácil**: Facilita la lectura y documentación del código.  \r\n✔ **Mayor productividad**: Integración con editores como **Visual Studio Code** mejora la autocompletación e identificación de errores.  \r\n✔ **Compatible con proyectos JavaScript**: Se puede adoptar de forma gradual.  \r\n\r\n---\r\n\r\n## 📌 **TypeScript vs. JavaScript: ¿Cuál Usar?**  \r\n\r\n| Característica | JavaScript | TypeScript |\r\n|--------------|------------|------------|\r\n| Tipado Estático | ❌ No | ✅ Sí |\r\n| Detecta errores en compilación | ❌ No | ✅ Sí |\r\n| Soporte para POO avanzada | ❌ Limitado | ✅ Completo |\r\n| Compatibilidad con ECMAScript | ✅ Sí | ✅ Sí |\r\n| Escalabilidad en proyectos grandes | 🚫 Difícil | ✅ Mucho más fácil |\r\n\r\n---\r\n\r\n\r\n#### **2. Tipado en TypeScript (20 minutos)**\r\n- **Tipos básicos:** `string`, `number`, `boolean`, `any`, `array`, `tuple`.\r\n- **Funciones con tipos:** Declaración de parámetros y valores de retorno.\r\n\r\n\r\n### Configuración Adicional para TypeScript\r\n\r\n1. **Instalación y compilación de TypeScript**:\r\n   \r\n  - Instala TypeScript si aún no lo tienes:\r\n\r\n    ```bash\r\n    npm install -g typescript\r\n    ```\r\n  - Verificar la instalación de typeScript\r\n    ```bash\r\n    tsc -v\r\n    ```\r\n  - Compila el archivo TypeScript a JavaScript:\r\n     ```bash\r\n    tsc script.ts\r\n     ```\r\n  - Esto generará un archivo `script.js` que puedes enlazar en el HTML.\r\n\r\n    ```bash\r\n    node index.js\r\n    ```\r\n\r\n### Proyectos en TypeScript\r\n\r\n  - Crear una carpeta para el poryecto\r\n\r\n    ```bash\r\n    mkdir mi-proyecto-ts\r\n    \r\n    cd mi-proyecto-ts\r\n    ```\r\n  - Inicializa un archivo de configuración de TypeScript. Esto generará un archivo tsconfig.json con la configuración de TypeScript\r\n\r\n    ```bash\r\n    tsc --init\r\n    ```\r\n  - Crea el archivo TypeScript\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "function calcularPrecioConIVA(precio: number, iva: number = 0.19): number {\r\n    return precio * (1 + iva);\r\n  }\r\n  \r\n  const precioFinal = calcularPrecioConIVA(1000);\r\n  console.log(`Precio con IVA: ${precioFinal}`);\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### **3. Clases en TypeScript (30 minutos)**\r\n- **Conceptos clave:**\r\n  - Declaración de clases y constructor.\r\n  - Modificadores de acceso: `public`, `private`, `protected`.\r\n  - Propiedades y métodos.\r\n\r\n**Ejemplo:**\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "class Producto {\r\n    private nombre: string;\r\n    private precio: number;\r\n  \r\n    constructor(nombre: string, precio: number) {\r\n      this.nombre = nombre;\r\n      this.precio = precio;\r\n    }\r\n  \r\n    public obtenerDetalle(): string {\r\n      return `${this.nombre} cuesta $${this.precio}`;\r\n    }\r\n  }\r\n  \r\n  const producto = new Producto('Laptop', 2500);\r\n  console.log(producto.obtenerDetalle());\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### **4. Ejercicio Práctico: Gestión de Empleados (30 minutos)**"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "**Requisitos:**\r\n- Crear una clase `Empleado` con propiedades como `nombre`, `salario` y `departamento`.\r\n- Implementar un método que calcule el bono anual del empleado (10% del salario).\r\n- Crear un array de empleados y mostrar sus detalles.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### **Archivo HTML** (`index.html`):"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "<!DOCTYPE html>\r\n<html lang=\"es\">\r\n<head>\r\n  <meta charset=\"UTF-8\">\r\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n  <title>Gestión de Empleados</title>\r\n  <link rel=\"stylesheet\" href=\"styles.css\">\r\n</head>\r\n<body>\r\n  <div class=\"container\">\r\n    <h1>Gestión de Empleados</h1>\r\n    <div id=\"employee-list\"></div>\r\n  </div>\r\n  <script src=\"script.js\" type=\"module\"></script>\r\n</body>\r\n</html>\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### **Archivo CSS** (`styles.css`):"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "/* Estilo general */\r\nbody {\r\n    font-family: Arial, sans-serif;\r\n    margin: 0;\r\n    padding: 0;\r\n    background-color: #f4f4f9;\r\n    color: #333;\r\n  }\r\n  \r\n  .container {\r\n    max-width: 800px;\r\n    margin: 20px auto;\r\n    padding: 20px;\r\n    background: white;\r\n    border-radius: 8px;\r\n    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);\r\n  }\r\n  \r\n  h1 {\r\n    text-align: center;\r\n    color: #004080;\r\n  }\r\n  \r\n  #employee-list {\r\n    margin-top: 20px;\r\n  }\r\n  \r\n  .employee-card {\r\n    background: #e0f7fa;\r\n    padding: 15px;\r\n    margin-bottom: 15px;\r\n    border: 1px solid #b2ebf2;\r\n    border-radius: 8px;\r\n  }\r\n  \r\n  .employee-card h3 {\r\n    margin: 0 0 5px;\r\n  }\r\n  \r\n  .employee-card p {\r\n    margin: 5px 0;\r\n  }\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### **Archivo TypeScript** (`script.ts`):"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "// Definición de la clase Empleado\r\nclass Empleado {\r\n  // Constructor que inicializa los atributos del empleado\r\n  constructor(\r\n    public nombre: string, // Nombre del empleado\r\n    public salario: number, // Salario mensual del empleado\r\n    public departamento: string // Departamento en el que trabaja\r\n  ) {} // cuerpo del constructor (vacio porque TypeScript ya está inicializando automáticamente los atributos con la sintaxis)\r\n\r\n  // Método para calcular el bono anual (10% del salario)\r\n  public calcularBono(): number {\r\n    return this.salario * 0.1;\r\n  }\r\n\r\n  // Método que devuelve una cadena con los detalles del empleado\r\n  public obtenerDetalles(): string {\r\n    return `${this.nombre} (${this.departamento}): Salario $${this.salario.toFixed(\r\n      2\r\n    )}, Bono $${this.calcularBono().toFixed(2)}`;\r\n  }\r\n}\r\n\r\n// Lista de empleados creada con instancias de la clase Empleado\r\nconst empleados: Empleado[] = [\r\n  new Empleado('Ana', 3000, 'Ventas'),\r\n  new Empleado('Luis', 4000, 'TI'),\r\n  new Empleado('María', 3500, 'Recursos Humanos'),\r\n  new Empleado('Carlos', 2800, 'Logística'),\r\n];\r\n\r\n// Función que muestra los empleados en el DOM\r\nfunction mostrarEmpleados(): void {\r\n  // Obtiene el contenedor donde se mostrarán los empleados\r\n  const listaEmpleados = document.getElementById('employee-list');\r\n\r\n  // Si el contenedor no se encuentra, muestra un error en la consola\r\n  if (!listaEmpleados) {\r\n    console.error('No se encontró el contenedor para la lista de empleados.');\r\n    return;\r\n  }\r\n\r\n  // Limpia el contenido existente antes de agregar los nuevos empleados\r\n  listaEmpleados.innerHTML = '';\r\n\r\n  // Recorre la lista de empleados y genera la representación en el DOM\r\n  empleados.forEach((empleado) => {\r\n    // Crea un elemento div para cada empleado\r\n    const tarjetaEmpleado = document.createElement('div');\r\n    tarjetaEmpleado.className = 'employee-card'; // Asigna una clase CSS para estilos\r\n\r\n    // Define el contenido HTML de la tarjeta del empleado\r\n    tarjetaEmpleado.innerHTML = `\r\n      <h3>${empleado.nombre}</h3>\r\n      <p>Departamento: ${empleado.departamento}</p>\r\n      <p>Salario: $${empleado.salario.toFixed(2)}</p>\r\n      <p>Bono Anual: $${empleado.calcularBono().toFixed(2)}</p>\r\n    `;\r\n\r\n    // Agrega la tarjeta del empleado al contenedor en el DOM\r\n    listaEmpleados.appendChild(tarjetaEmpleado);\r\n  });\r\n}\r\n\r\n// Agrega un evento que ejecuta la función mostrarEmpleados cuando la página cargue completamente\r\ndocument.addEventListener('DOMContentLoaded', () => {\r\n  mostrarEmpleados();\r\n});\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "1. **Estructura del proyecto**:\r\n   - Guarda los archivos `index.html`, `styles.css`, `script.ts` y el archivo compilado `script.js` en la misma carpeta.\r\n\r\n2. **Ejecución**:\r\n   - Abre `index.html` en un navegador.\r\n   - Visualiza la lista de empleados con sus detalles y el bono anual calculado.\r\n\r\n3. **Compilar**\r\n   - Compila el archivo TypeScript (`script.ts`) a JavaScript y enlaza el archivo resultante (`script.js`) en el HTML.\r\n\r\n4. **Enlazar el Archivo `script.js` en el HTML**\r\n\r\n1. Asegúrate de que el archivo `script.js` esté en la misma carpeta que el archivo `index.html` (o ajusta la ruta si está en otra ubicación).\r\n2. Modifica la referencia del archivo de script en tu HTML para que apunte al archivo compilado `script.js`:\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### Ejercicio 1: **Aplicación de tipado en TypeScript: Gestión de productos**\r\n**Objetivo:** Implementar una clase en TypeScript para gestionar productos de una tienda.\r\n\r\n**Instrucciones:**\r\n1. Crea una clase `Producto` con las siguientes propiedades: `id`, `nombre`, `precio` y `cantidad`.\r\n2. Define un constructor para inicializar estos valores.\r\n3. Crea métodos para:\r\n   - Calcular el total de un producto (`precio * cantidad`).\r\n   - Mostrar un resumen de los detalles del producto.\r\n4. Utiliza tipos específicos para cada propiedad de la clase (e.g., `string`, `number`).\r\n5. Crea una instancia de la clase `Producto` y muestra los resultados de sus métodos.\r\n\r\n**Mejores prácticas:**\r\n- Usa el tipado fuerte en TypeScript para evitar errores de tipo.\r\n- Sigue Clean Code y OWASP Secure Coding Practices (evitar el uso de `any`).\r\n\r\n---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "**Estructura de carpetas y archivos:**\r\n```\r\n/ejercicio-3-typescript\r\n  ├── index.ts\r\n  └── tsconfig.json\r\n```\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### **Archivo HTML** (`index.html`):"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "<!DOCTYPE html>\r\n<html lang=\"es\">\r\n<head>\r\n    <meta charset=\"UTF-8\">\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n    <title>Lista de Productos</title>\r\n    <link rel=\"stylesheet\" href=\"styles.css\">\r\n</head>\r\n<body>\r\n    <div class=\"contenedor\">\r\n        <h1>Detalles del Producto</h1>\r\n        <div id=\"producto-info\" class=\"producto-card\"></div>\r\n    </div>\r\n    <script src=\"script.js\"></script>\r\n</body>\r\n</html>\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### **Archivo CSS** (`styles.css`):"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "body {\r\n    font-family: Arial, sans-serif;\r\n    background-color: #f4f4f4;\r\n    text-align: center;\r\n    margin: 0;\r\n    padding: 20px;\r\n}\r\n\r\n.contenedor {\r\n    max-width: 400px;\r\n    margin: auto;\r\n    background: white;\r\n    padding: 20px;\r\n    border-radius: 10px;\r\n    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);\r\n}\r\n\r\nh1 {\r\n    color: #333;\r\n}\r\n\r\n.producto-card {\r\n    background-color: #fff;\r\n    border: 1px solid #ddd;\r\n    padding: 15px;\r\n    border-radius: 8px;\r\n    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);\r\n    text-align: left;\r\n}\r\n\r\n.producto-card p {\r\n    margin: 10px 0;\r\n    font-size: 16px;\r\n}\r\n\r\n.destacado {\r\n    font-weight: bold;\r\n    color: #27ae60;\r\n}\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### **Archivo TypeScript** (`script.ts`):"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "// Definición de la clase Producto\r\nclass Producto {\r\n  id: number;\r\n  nombre: string;\r\n  precio: number;\r\n  cantidad: number;\r\n\r\n  constructor(id: number, nombre: string, precio: number, cantidad: number) {\r\n      this.id = id;\r\n      this.nombre = nombre;\r\n      this.precio = precio;\r\n      this.cantidad = cantidad;\r\n  }\r\n\r\n  // Método para calcular el total\r\n  calcularTotal(): number {\r\n      return this.precio * this.cantidad;\r\n  }\r\n\r\n  // Método para mostrar el resumen del producto\r\n  mostrarResumen(): string {\r\n      return `Producto: ${this.nombre}, Precio: $${this.precio}, Cantidad: ${this.cantidad}, Total: $${this.calcularTotal()}`;\r\n  }\r\n}\r\n\r\n// Crear productos\r\nconst producto1 = new Producto(1, 'Laptop', 1000, 2);\r\nconst producto2 = new Producto(2, 'Mouse', 50, 3);\r\n\r\n// Mostrar en consola para depuración\r\nconsole.log(producto1.mostrarResumen());\r\nconsole.log(producto2.mostrarResumen());\r\n\r\n// Función para renderizar productos en el HTML\r\nfunction mostrarProductos(): void {\r\n  const productoInfo = document.getElementById('producto-info');\r\n\r\n  if (!productoInfo) {\r\n      console.error('No se encontró el contenedor #producto-info');\r\n      return;\r\n  }\r\n\r\n  // Limpiar contenido previo\r\n  productoInfo.innerHTML = '';\r\n\r\n  // Lista de productos\r\n  const productos: Producto[] = [producto1, producto2];\r\n\r\n  // Crear HTML dinámico\r\n  productos.forEach(producto => {\r\n      const productoElemento = document.createElement('div');\r\n      productoElemento.className = 'producto-card';\r\n      productoElemento.innerHTML = `\r\n          <p><span class=\"destacado\">Nombre:</span> ${producto.nombre}</p>\r\n          <p><span class=\"destacado\">Precio:</span> $${producto.precio}</p>\r\n          <p><span class=\"destacado\">Cantidad:</span> ${producto.cantidad}</p>\r\n          <p><span class=\"destacado\">Total:</span> $${producto.calcularTotal()}</p>\r\n      `;\r\n      productoInfo.appendChild(productoElemento);\r\n  });\r\n}\r\n\r\n// Ejecutar la función cuando cargue la página\r\ndocument.addEventListener('DOMContentLoaded', mostrarProductos);\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### Ejercicio 2: **Gestor de Tareas**\r\n🔹 **Tecnologías**: HTML + CSS + TypeScript  \r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "---\r\n\r\n#### 📜 **Estructura del Proyecto**  \r\n```\r\n/gestor-tareas\r\n│── index.html        (Estructura de la página)\r\n│── styles.css        (Diseño de la interfaz)\r\n│── script.ts         (Lógica en TypeScript)\r\n│── script.js         (Archivo compilado desde TS)\r\n│── tsconfig.json     (Configuración de TypeScript)\r\n```\r\n\r\n---\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### 📌 **1️⃣ Código HTML (`index.html`)**  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "<!DOCTYPE html>\r\n<html lang=\"es\">\r\n  <head>\r\n    <meta charset=\"UTF-8\" />\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\r\n    <title>Lista de Tareas</title>\r\n    <link rel=\"stylesheet\" href=\"styles.css\" />\r\n  </head>\r\n  <body>\r\n    <div class=\"contenedor\">\r\n      <h1>Lista de Tareas</h1>\r\n      <div id=\"lista-tareas\"></div>\r\n      <!-- Contenedor donde se renderizan las tareas -->\r\n    </div>\r\n\r\n    <script src=\"script.js\" defer></script>\r\n    <!-- Cargar el script compilado -->\r\n  </body>\r\n</html>\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### 🎨 **2️⃣ Código CSS (`styles.css`)**"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "body {\r\n    font-family: Arial, sans-serif;\r\n    background-color: #f4f4f4;\r\n    text-align: center;\r\n    margin: 0;\r\n    padding: 20px;\r\n  }\r\n  \r\n  .contenedor {\r\n    max-width: 500px;\r\n    margin: auto;\r\n    background: white;\r\n    padding: 20px;\r\n    border-radius: 10px;\r\n    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);\r\n  }\r\n  \r\n  h1 {\r\n    color: #333;\r\n  }\r\n  \r\n  .tarea {\r\n    background-color: #fff;\r\n    border: 1px solid #ddd;\r\n    padding: 15px;\r\n    border-radius: 8px;\r\n    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);\r\n    text-align: left;\r\n    margin-bottom: 10px;\r\n  }\r\n  \r\n  .tarea.completada {\r\n    background-color: #d4edda;\r\n    border-left: 5px solid #28a745;\r\n  }\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### 🛠 **3️⃣ Código TypeScript (`script.ts`)**"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "// Definición de la clase Tarea\r\nclass Tarea {\r\n    id: number;\r\n    titulo: string;\r\n    descripcion: string;\r\n    completada: boolean;\r\n  \r\n    constructor(\r\n      id: number,\r\n      titulo: string,\r\n      descripcion: string,\r\n      completada: boolean\r\n    ) {\r\n      this.id = id;\r\n      this.titulo = titulo;\r\n      this.descripcion = descripcion;\r\n      this.completada = completada;\r\n    }\r\n  }\r\n  \r\n  // Lista de tareas predefinidas\r\n  const tareas: Tarea[] = [\r\n    new Tarea(\r\n      1,\r\n      \"Comprar víveres\",\r\n      \"Comprar pan, leche y huevos en el supermercado.\",\r\n      false\r\n    ),\r\n    new Tarea(\r\n      2,\r\n      \"Revisar correo\",\r\n      \"Leer y responder correos electrónicos importantes.\",\r\n      true\r\n    ),\r\n    new Tarea(\r\n      3,\r\n      \"Hacer ejercicio\",\r\n      \"Correr durante 30 minutos en el parque.\",\r\n      false\r\n    ),\r\n    new Tarea(\r\n      4,\r\n      \"Estudiar TypeScript\",\r\n      \"Repasar conceptos de TypeScript y practicar.\",\r\n      true\r\n    ),\r\n  ];\r\n  \r\n  // Función para renderizar tareas en el DOM\r\n  function renderizarTareas(): void {\r\n    const listaTareas = document.getElementById(\"lista-tareas\");\r\n  \r\n    if (!listaTareas) {\r\n      console.error(\"No se encontró el contenedor 'lista-tareas'.\");\r\n      return;\r\n    }\r\n  \r\n    listaTareas.innerHTML = \"\"; // Limpiar contenido\r\n  \r\n    tareas.forEach((tarea) => {\r\n      const tareaElemento = document.createElement(\"div\");\r\n      tareaElemento.className = `tarea ${tarea.completada ? \"completada\" : \"\"}`;\r\n      tareaElemento.innerHTML = `\r\n              <h3>${tarea.titulo}</h3>\r\n              <p>${tarea.descripcion}</p>\r\n              <p><strong>Estado:</strong> ${\r\n                tarea.completada ? \"✅ Completada\" : \"❌ Pendiente\"\r\n              }</p>\r\n          `;\r\n      listaTareas.appendChild(tareaElemento);\r\n    });\r\n  }\r\n  \r\n  // Cargar las tareas al cargar la página\r\n  document.addEventListener(\"DOMContentLoaded\", renderizarTareas);\r\n  "
+            ],
+            "outputs": []
+        }
+    ]
+}

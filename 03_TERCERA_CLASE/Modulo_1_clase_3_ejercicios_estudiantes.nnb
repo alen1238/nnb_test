@@ -1,0 +1,74 @@
+{
+    "cells": [
+        {
+            "language": "markdown",
+            "source": [
+                "## **Ejercicios Prácticos**\r\n\r\n### **Ejercicio 1: Gestión de Inventario**\r\n**Descripción**: Escribe una función para filtrar productos con bajo inventario (menos de un umbral específico) en un almacén.  \r\n**Instrucción**: Dado un arreglo de productos, cada uno con un `nombre` y `cantidad`, devuelve una lista de nombres con inventario insuficiente.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Ejercicio 2: Cálculo de Bonificaciones**\r\n**Descripción**: Crea una función para calcular las bonificaciones de empleados. Las bonificaciones son un porcentaje del salario dependiendo del desempeño.  \r\n**Instrucción**: Dado un arreglo de empleados, calcula y agrega su bonificación.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Ejercicio 3: Análisis de Ventas**\r\n**Descripción**: Escribe una función para encontrar el producto más vendido.  \r\n**Instrucción**: Dado un arreglo de ventas con `producto` y `cantidad`, devuelve el producto más vendido.\r\n\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Ejercicio 4: Filtrado de Clientes Morosos**\r\n**Descripción**: Filtra clientes que tengan facturas vencidas.  \r\n**Instrucción**: Dado un arreglo de clientes con `nombre`, `facturasPendientes` y `díasVencidos`, devuelve clientes con más de 30 días vencidos.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Ejercicio 5: Control de Usuarios Activos**\r\n**Descripción**: Dado un arreglo de usuarios, encuentra los que están activos.  \r\n**Instrucción**: Cada usuario tiene `nombre` y `activo`. Devuelve una lista con sus nombres.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Ejercicio 6: Validación de Correo Electrónico**\r\n**Descripción**: Escribe una función para validar correos electrónicos.  \r\n**Instrucción**: Asegúrate de usar una expresión regular y devolver `true` o `false`.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Ejercicio 7: Cálculo de Impuestos**\r\n**Descripción**: Calcula el impuesto total de una lista de productos.  \r\n**Instrucción**: Cada producto tiene `precio` y `tasaImpuesto`.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Ejercicio 8: Generar Reporte de Ventas**\r\n**Descripción**: Crea una función que devuelva un reporte resumido de ventas por categoría.  \r\n**Instrucción**: Cada venta tiene `categoría` y `monto`.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Ejercicio 9: Encriptación de Contraseñas**\r\n**Descripción**: Escribe una función para encriptar contraseñas.  \r\n**Instrucción**: Usa un algoritmo de hashing básico (simulado con un hash estático en este caso).\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Ejercicio 10: Control de Acceso**\r\n**Descripción**: Crea un sistema de control de acceso.  \r\n**Instrucción**: Cada usuario tiene `rol` y `accionesPermitidas`.\r\n"
+            ],
+            "outputs": []
+        }
+    ]
+}

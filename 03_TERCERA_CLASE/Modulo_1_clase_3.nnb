@@ -1,0 +1,200 @@
+{
+    "cells": [
+        {
+            "language": "markdown",
+            "source": [
+                "# **Clase 2**\r\n## **Estructuras de control y bucles en JavaScript.** \r\n\r\n\r\n### **Objetivos de la Clase**:\r\n1. Entender las principales estructuras de control en JavaScript (condicionales y bucles).\r\n2. Aplicar las buenas prácticas de código en la implementación de estructuras de control.\r\n3. Desarrollar ejercicios prácticos para afianzar conceptos.\r\n\r\n---\r\n\r\n### **Estructura de la Clase**:\r\n\r\n#### **Primera Parte: Introducción a las Estructuras de Control (60 min)**\r\n\r\n---\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "##### **1. Estructuras de Control Condicional (30 min)**:\r\nLas estructuras de control condicional permiten que el código tome decisiones basadas en una condición dada.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "1. **If, else, else if**:\r\n   - Explicación: El condicional `if` ejecuta un bloque de código si una condición es verdadera. `else` y `else if` permiten manejar otros casos.\r\n   - Ejemplo básico:\r\n     ```javascript\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "const edad = 20;\r\nif (edad >= 18) {\r\n    console.log('Eres adulto');\r\n} else {\r\n    console.log('Eres menor de edad');\r\n}\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "   - Buenas prácticas (según Airbnb y Clean Code):\r\n     - Usar siempre llaves `{}` incluso en bloques de una sola línea.\r\n     - Evitar la complejidad anidada innecesaria.\r\n     - Usar ternarios solo cuando sea necesario y sea legible.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "2. **Switch**:\r\n   - Explicación: El `switch` es una estructura que compara una variable contra múltiples posibles valores.\r\n   - Ejemplo:\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "const fruta = 'manzana';\r\nswitch (fruta) {\r\n    case 'manzana':\r\n        console.log('Es una manzana');\r\n        break;\r\n    case 'banana':\r\n        console.log('Es una banana');\r\n        break;\r\n    default:\r\n        console.log('Fruta desconocida');\r\n}\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "   - Buenas prácticas:\r\n     - Colocar `default` al final.\r\n     - Usar `break` para evitar caídas indeseadas de ejecución entre casos.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "##### **2. Estructuras de Control de Bucles (30 min)**:\r\nLos bucles permiten ejecutar repetidamente un bloque de código.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "1. **For**:\r\n   - Explicación: Se utiliza cuando sabemos cuántas veces queremos ejecutar un bloque de código.\r\n   - Ejemplo:\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "for (let i = 0; i < 5; i++) {\r\n    console.log(\"Imprimir el numero => \" + i);\r\n  }\r\n  \r\n  // Imprimira 5 números\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "   - Buenas prácticas:\r\n     - Definir las variables de control fuera del bucle cuando sea necesario.\r\n     - Usar `const` y `let` en lugar de `var` para evitar confusión con el ámbito.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "2. **While**:\r\n   - Explicación: Ejecuta un bloque de código mientras se cumpla una condición.\r\n   - Ejemplo:\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "let contador = 0;\r\nwhile (contador < 5) {\r\n    console.log(contador);\r\n    contador++;\r\n}\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "   - Buenas prácticas:\r\n     - Asegurarse de que la condición eventualmente se convierta en `false` para evitar bucles infinitos.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "3. **Do-While**:\r\n   - Explicación: Similar al `while`, pero la condición se evalúa después de ejecutar el código al menos una vez.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "let contador = 0;\r\ndo {\r\n    console.log(contador);\r\n    contador++;\r\n} while (contador < 5);\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "   - Buenas prácticas:\r\n     - Ideal para cuando siempre se necesita que el bloque de código se ejecute al menos una vez.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "##### **Recomendaciones Generales**:\r\n- **Evitar bucles anidados profundos**: Esto aumenta la complejidad y dificulta la lectura del código.\r\n- **Uso de `break` y `continue`**: Solo cuando sea necesario, para mejorar la legibilidad.\r\n\r\n---\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "#### **Segunda Parte: Ejercicios Prácticos (60 min)**"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "##### **Ejercicio 1: Condicionales**\r\n**Problema**: Crear un programa que determine si una persona es mayor de edad y si tiene acceso a diferentes servicios (por ejemplo, compras online, registro en una web, etc.).\r\n\r\n1. Pedir al usuario que ingrese su edad.\r\n2. Verificar si es mayor de 18 años y mostrar un mensaje personalizado.\r\n3. Usar un `switch` para determinar el tipo de servicio basado en la edad (menor de edad, adulto, adulto mayor).\r\n\r\n**Solución**:\r\n\r\n\r\nArchivo solucion.js"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "function validarEdad() {\r\n    const edad = parseInt(prompt(\"Ingrese su edad\"));\r\n  \r\n    const resultadoDiv = document.getElementById(\"resultado\");\r\n    resultadoDiv.innerHTML = \"\";\r\n  \r\n    /*if (isNaN(edad)) {\r\n      resultadoDiv.innerHTML = \"<p>Por favor, ingrese un número válido.</p>\";\r\n      return;\r\n    }\r\n      */\r\n  \r\n    if (edad >= 18) {\r\n      resultadoDiv.innerHTML += \"<p>Acceso permitido</p>\";\r\n    } else {\r\n      resultadoDiv.innerHTML += \"<p>Acceso restringido</p>\";\r\n    }\r\n  \r\n    switch (true) {\r\n      case edad < 18:\r\n        resultadoDiv.innerHTML +=\r\n          \"<p>Acceso solo a contenidos de entretenimiento</p>\";\r\n        break;\r\n      case edad >= 18 && edad < 65:\r\n        resultadoDiv.innerHTML += \"<p>Acceso completo a todos los servicios</p>\";\r\n        break;\r\n      default:\r\n        resultadoDiv.innerHTML +=\r\n          \"<p>Acceso a beneficios para adultos mayores</p>\";\r\n    }\r\n  }\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "**Solución en HTML**\r\n\r\nArchivo index.html"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "<!DOCTYPE html>\r\n<html lang=\"en\">\r\n  <head>\r\n    <meta charset=\"UTF-8\" />\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\r\n    <title>Validación de acceso</title>\r\n    <script src=\"ejercicio.js\" defer></script>\r\n  </head>\r\n  <body>\r\n    <h1>Validación de acceso</h1>\r\n    <button onclick=\"validarEdad()\">Ingresar Edad</button>\r\n    <div id=\"resultado\"></div>\r\n  </body>\r\n</html>\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "---\r\n### **Ejercicio 2: Informe de Ventas Diarias**\r\n\r\nImagina que trabajas en una empresa que registra las ventas diarias de sus empleados. El programa debe permitir:\r\n\r\n1. **Registrar las ventas diarias** para una semana (7 días) utilizando un ciclo `while`.\r\n2. **Calcular el total de ventas y el promedio semanal** utilizando un ciclo `for`.\r\n\r\nArchivo ventas.js\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "// Función principal para registrar y calcular las ventas\r\nfunction registrarYCalcularVentas() {\r\n  const DIAS_SEMANA = 7; // Cantidad de días en una semana\r\n  let ventas = []; // Arreglo para almacenar las ventas diarias\r\n  let dia = 1; // Contador para los días\r\n\r\n  // Ciclo while para registrar las ventas diarias\r\n  while (dia <= DIAS_SEMANA) {\r\n    let venta = parseFloat(prompt(`Ingrese las ventas del día ${dia}:`));\r\n\r\n    // Si el usuario cancela el registro\r\n    if (venta === null) {\r\n      alert(\"Registro cancelado.\");\r\n      return; // Terminar el programa\r\n    }\r\n\r\n    // Validar que la venta sea un número positivo\r\n    if (isNaN(venta) || venta < 0) {\r\n      alert(\"Por favor, ingrese un valor válido.\");\r\n      continue; // Repetir el ciclo para el mismo día\r\n    }\r\n\r\n    ventas.push(venta); // Almacenar la venta en el arreglo\r\n    dia++; // Pasar al siguiente día\r\n  }\r\n\r\n  // Calcular el total y el promedio usando un ciclo for\r\n  let totalVentas = 0; // Acumulador para el total de ventas\r\n  for (let i = 1; i < DIAS_SEMANA; i++) {\r\n    totalVentas += ventas[i];\r\n  }\r\n  const promedioVentas = totalVentas / DIAS_SEMANA;\r\n\r\n  // Mostrar resultados en la página\r\n  mostrarResultado(`Total de ventas semanales: $${totalVentas.toFixed(2)}`);\r\n  mostrarResultado(`Promedio diario de ventas: $${promedioVentas.toFixed(2)}`);\r\n}\r\n\r\n// Función para mostrar un mensaje en la página\r\nfunction mostrarResultado(mensaje) {\r\n  const resultadosDiv = document.getElementById(\"resultados\"); // Selecciona el div para resultados\r\n  const p = document.createElement(\"p\"); // Crea un elemento de párrafo\r\n  p.textContent = mensaje; // Asigna el mensaje como texto dentro del párrafo\r\n  resultadosDiv.appendChild(p); // Añade el párrafo al div\r\n}\r\n\r\n// Vincular la función al botón\r\ndocument\r\n  .getElementById(\"iniciarScript\")\r\n  .addEventListener(\"click\", registrarYCalcularVentas);\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "**Solución en HTML**\r\n\r\nArchivo index.html"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "<!DOCTYPE html>\r\n<html lang=\"es\">\r\n  <head>\r\n    <meta charset=\"UTF-8\" />\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\r\n    <title>Registro de Ventas</title>\r\n  </head>\r\n  <body>\r\n    <h1>Registro de Ventas Semanales</h1>\r\n    <p>\r\n      Haz clic en el botón para registrar las ventas y calcular los resultados.\r\n    </p>\r\n    <button id=\"iniciarScript\">Iniciar Registro</button>\r\n    <div id=\"resultados\"></div>\r\n    <script src=\"ventas.js\"></script>\r\n  </body>\r\n</html>\r\n"
+            ],
+            "outputs": []
+        }
+    ]
+}

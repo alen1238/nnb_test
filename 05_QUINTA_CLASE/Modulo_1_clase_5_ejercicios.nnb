@@ -1,0 +1,298 @@
+{
+    "cells": [
+        {
+            "language": "markdown",
+            "source": [
+                "### **Ejercicio 1: Calculadora de Propinas**\r\n**Objetivo**: Practicar variables, tipos de datos, operadores y funciones básicas.  \r\n**Descripción**: Crear un programa que calcule la propina según el total de una cuenta.  \r\n1. Solicita al usuario el total de la cuenta (por ejemplo, `$100`).\r\n2. Solicita el porcentaje de propina deseado (por ejemplo, `10%`).\r\n3. Calcula la propina y el monto total a pagar.\r\n4. Devuelve los resultados de forma clara en la consola.  \r\n\r\n**Restricciones**:\r\n- Usa `const` y `let` en lugar de `var`.\r\n- Escribe una función como `calculateTip(total, percentage)` para realizar el cálculo.\r\n- Valida la entrada del usuario para asegurar que sean números positivos.\r\n\r\n---\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Archivo HTML (`index.html`)**"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n  <meta charset=\"UTF-8\">\r\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n  <title>Calculadora de Propinas</title>\r\n  <link rel=\"stylesheet\" href=\"styles.css\">\r\n</head>\r\n<body>\r\n  <h1>Calculadora de Propinas</h1>\r\n  <div class=\"container\">\r\n    <label for=\"billAmount\">Total de la cuenta ($):</label>\r\n    <input type=\"number\" id=\"billAmount\" placeholder=\"Ingrese el total\">\r\n    \r\n    <label for=\"tipPercentage\">Porcentaje de propina (%):</label>\r\n    <input type=\"number\" id=\"tipPercentage\" placeholder=\"Ingrese el porcentaje\">\r\n    \r\n    <button id=\"calculateButton\">Calcular Propina</button>\r\n    \r\n    <div id=\"result\"></div>\r\n  </div>\r\n  <script src=\"script.js\"></script>\r\n</body>\r\n</html>\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Archivo CSS (`styles.css`)**"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "body {\r\n    font-family: Arial, sans-serif;\r\n    margin: 20px;\r\n    background-color: #f8f9fa;\r\n  }\r\n  \r\n  .container {\r\n    max-width: 400px;\r\n    margin: auto;\r\n    padding: 20px;\r\n    background-color: white;\r\n    border-radius: 8px;\r\n    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);\r\n  }\r\n  \r\n  label {\r\n    display: block;\r\n    margin: 10px 0 5px;\r\n  }\r\n  \r\n  input {\r\n    width: 100%;\r\n    padding: 8px;\r\n    margin-bottom: 10px;\r\n    border: 1px solid #ddd;\r\n    border-radius: 4px;\r\n  }\r\n  \r\n  button {\r\n    width: 100%;\r\n    padding: 10px;\r\n    background-color: #007bff;\r\n    color: white;\r\n    border: none;\r\n    border-radius: 4px;\r\n    cursor: pointer;\r\n  }\r\n  \r\n  button:hover {\r\n    background-color: #0056b3;\r\n  }\r\n  \r\n  #result {\r\n    margin-top: 20px;\r\n    font-size: 18px;\r\n    color: #333;\r\n  }\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Archivo JavaScript (`script.js`)**"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "// Utilizar const y let para declarar variables\r\nconst calculateButton = document.getElementById('calculateButton');\r\nconst result = document.getElementById('result');\r\n\r\n// Función para calcular la propina\r\nconst calculateTip = (bill, percentage) => {\r\n  if (bill <= 0 || percentage < 0) {\r\n    return 'Por favor, ingrese valores válidos.';\r\n  }\r\n\r\n  const tip = (bill * percentage) / 100;\r\n  const total = bill + tip;\r\n  return `Propina: $${tip.toFixed(2)} <br> Total a pagar: $${total.toFixed(2)}`;\r\n};\r\n\r\n// Manejador del evento click\r\ncalculateButton.addEventListener('click', () => {\r\n  const billAmount = parseFloat(document.getElementById('billAmount').value);\r\n  const tipPercentage = parseFloat(document.getElementById('tipPercentage').value);\r\n\r\n  // Validar entradas\r\n  if (isNaN(billAmount) || isNaN(tipPercentage)) {\r\n    result.innerHTML = 'Por favor, ingrese valores numéricos.';\r\n    return;\r\n  }\r\n\r\n  result.innerHTML = calculateTip(billAmount, tipPercentage);\r\n});\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Notas Importantes**:\r\n- **Buenas prácticas de Airbnb**: Nombres de variables descriptivos, uso de `const` y `let` en lugar de `var`.\r\n- **Clean Code**: Funciones claras y reutilizables como `calculateTip`.\r\n- **Seguridad (OWASP)**: Valida los datos ingresados para prevenir errores o comportamiento inesperado."
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Ejercicio 2: Lista de Compras Dinámica**\r\n**Objetivo**: Introducir estructuras de control y manipulación básica del DOM.  \r\n**Descripción**: Diseñar una interfaz sencilla que permita:\r\n1. Ingresar un artículo en un campo de texto.\r\n2. Agregar el artículo a una lista.\r\n3. Eliminar artículos de la lista haciendo clic en ellos.  \r\n\r\n**Requisitos técnicos**:\r\n- Utiliza HTML y CSS básicos para la interfaz.\r\n- Usa `addEventListener` para manejar eventos.\r\n- Incluye comentarios para explicar el código.\r\n- Usa validación para evitar entradas vacías.\r\n\r\n---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Archivo HTML (`index.html`)**"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n  <meta charset=\"UTF-8\">\r\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n  <title>Lista de Compras</title>\r\n  <link rel=\"stylesheet\" href=\"styles.css\">\r\n</head>\r\n<body>\r\n  <h1>Lista de Compras</h1>\r\n  <div class=\"container\">\r\n    <input type=\"text\" id=\"itemInput\" placeholder=\"Agregar un artículo\">\r\n    <button id=\"addItemButton\">Agregar</button>\r\n    <ul id=\"shoppingList\"></ul>\r\n  </div>\r\n  <script src=\"script.js\"></script>\r\n</body>\r\n</html>\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Archivo CSS (`styles.css`)**"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "body {\r\n    font-family: Arial, sans-serif;\r\n    margin: 20px;\r\n    background-color: #f4f4f4;\r\n  }\r\n  \r\n  .container {\r\n    max-width: 400px;\r\n    margin: auto;\r\n    padding: 20px;\r\n    background-color: white;\r\n    border-radius: 8px;\r\n    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);\r\n  }\r\n  \r\n  input {\r\n    width: calc(100% - 60px);\r\n    padding: 8px;\r\n    margin-bottom: 10px;\r\n    border: 1px solid #ccc;\r\n    border-radius: 4px;\r\n  }\r\n  \r\n  button {\r\n    width: 50px;\r\n    padding: 8px;\r\n    background-color: #28a745;\r\n    color: white;\r\n    border: none;\r\n    border-radius: 4px;\r\n    cursor: pointer;\r\n  }\r\n  \r\n  button:hover {\r\n    background-color: #218838;\r\n  }\r\n  \r\n  ul {\r\n    list-style: none;\r\n    padding: 0;\r\n  }\r\n  \r\n  li {\r\n    padding: 10px;\r\n    margin: 5px 0;\r\n    background-color: #f8f9fa;\r\n    border: 1px solid #ddd;\r\n    border-radius: 4px;\r\n    cursor: pointer;\r\n  }\r\n  \r\n  li:hover {\r\n    background-color: #e9ecef;\r\n  }\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Archivo JavaScript (`script.js`)**"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "const addItemButton = document.getElementById('addItemButton');\r\nconst itemInput = document.getElementById('itemInput');\r\nconst shoppingList = document.getElementById('shoppingList');\r\n\r\n// Función para agregar un artículo\r\nconst addItem = () => {\r\n  const itemText = itemInput.value.trim();\r\n\r\n  if (!itemText) {\r\n    alert('Por favor, ingrese un artículo válido.');\r\n    return;\r\n  }\r\n\r\n  const listItem = document.createElement('li');\r\n  listItem.textContent = itemText;\r\n\r\n  // Agregar evento para eliminar el artículo al hacer clic\r\n  listItem.addEventListener('click', () => {\r\n    shoppingList.removeChild(listItem);\r\n  });\r\n\r\n  shoppingList.appendChild(listItem);\r\n  itemInput.value = '';\r\n};\r\n\r\n// Evento al hacer clic en el botón \"Agregar\"\r\naddItemButton.addEventListener('click', addItem);\r\n\r\n// Evento al presionar \"Enter\" en el campo de entrada\r\nitemInput.addEventListener('keypress', (event) => {\r\n  if (event.key === 'Enter') {\r\n    addItem();\r\n  }\r\n});\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Ejercicio 3: Validador de Contraseñas**\r\n**Objetivo**: Practicar estructuras de control, funciones, y buenas prácticas de seguridad.  \r\n**Descripción**: Crear una función que valide una contraseña según los siguientes criterios:\r\n1. Longitud mínima de 8 caracteres.\r\n2. Al menos un número.\r\n3. Al menos una letra mayúscula.\r\n4. Al menos un carácter especial.\r\n\r\n**Requisitos**:\r\n- Utiliza expresiones regulares para las validaciones.\r\n- Devuelve mensajes descriptivos como \"La contraseña debe tener al menos un número\".\r\n- Integra este validador con un formulario HTML sencillo y muestra el resultado al usuario.\r\n\r\n**Buenas prácticas**:\r\n- Sanitiza los datos del usuario.\r\n- Separa las funciones para cada criterio de validación.\r\n\r\n---\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Archivo HTML (`index.html`)**"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n  <meta charset=\"UTF-8\">\r\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n  <title>Validador de Contraseñas</title>\r\n  <link rel=\"stylesheet\" href=\"styles.css\">\r\n</head>\r\n<body>\r\n  <h1>Validador de Contraseñas</h1>\r\n  <div class=\"container\">\r\n    <input type=\"password\" id=\"passwordInput\" placeholder=\"Ingrese una contraseña\">\r\n    <button id=\"validateButton\">Validar</button>\r\n    <div id=\"result\"></div>\r\n  </div>\r\n  <script src=\"script.js\"></script>\r\n</body>\r\n</html>\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Archivo CSS (`styles.css`)**"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "body {\r\n    font-family: Arial, sans-serif;\r\n    margin: 20px;\r\n    background-color: #f8f9fa;\r\n  }\r\n  \r\n  .container {\r\n    max-width: 400px;\r\n    margin: auto;\r\n    padding: 20px;\r\n    background-color: white;\r\n    border-radius: 8px;\r\n    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);\r\n  }\r\n  \r\n  input {\r\n    width: calc(100% - 60px);\r\n    padding: 8px;\r\n    margin-bottom: 10px;\r\n    border: 1px solid #ccc;\r\n    border-radius: 4px;\r\n  }\r\n  \r\n  button {\r\n    width: 100%;\r\n    padding: 10px;\r\n    background-color: #007bff;\r\n    color: white;\r\n    border: none;\r\n    border-radius: 4px;\r\n    cursor: pointer;\r\n  }\r\n  \r\n  button:hover {\r\n    background-color: #0056b3;\r\n  }\r\n  \r\n  #result {\r\n    margin-top: 20px;\r\n    font-size: 18px;\r\n    color: #333;\r\n  }\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Archivo JavaScript (`script.js`)**"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "const validateButton = document.getElementById('validateButton');\r\nconst passwordInput = document.getElementById('passwordInput');\r\nconst result = document.getElementById('result');\r\n\r\n// Función para validar la contraseña\r\nconst validatePassword = (password) => {\r\n  const criteria = [\r\n    { regex: /.{8,}/, message: 'Debe tener al menos 8 caracteres.' },\r\n    { regex: /[A-Z]/, message: 'Debe tener al menos una letra mayúscula.' },\r\n    { regex: /[0-9]/, message: 'Debe tener al menos un número.' },\r\n    { regex: /[@$!%*?&#]/, message: 'Debe tener al menos un carácter especial.' },\r\n  ];\r\n\r\n  const errors = criteria\r\n    .filter((criterion) => !criterion.regex.test(password))\r\n    .map((criterion) => criterion.message);\r\n\r\n  return errors.length === 0\r\n    ? 'La contraseña es válida.'\r\n    : `Errores:\\n- ${errors.join('\\n- ')}`;\r\n};\r\n\r\n// Manejador del botón de validación\r\nvalidateButton.addEventListener('click', () => {\r\n  const password = passwordInput.value.trim();\r\n  if (!password) {\r\n    result.textContent = 'Por favor, ingrese una contraseña.';\r\n    return;\r\n  }\r\n\r\n  result.textContent = validatePassword(password);\r\n});\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Ejercicio 4: Generador de Frases Motivadoras**\r\n**Objetivo**: Practicar bucles, arrays y manipulación básica del DOM.  \r\n**Descripción**: Construir una aplicación que genere frases motivadoras aleatorias al hacer clic en un botón.  \r\n1. Crea un array con al menos 10 frases.\r\n2. Usa un bucle para mostrar todas las frases en la consola cuando cargue la página.\r\n3. Muestra una frase aleatoria en un `<div>` cada vez que el usuario haga clic en el botón.\r\n\r\n**Requisitos técnicos**:\r\n- Usa la función `Math.random` para seleccionar frases aleatorias.\r\n- Implementa un diseño sencillo con CSS.\r\n- Usa funciones para modular el código.\r\n\r\n---\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Archivo HTML (`index.html`)**"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n  <meta charset=\"UTF-8\">\r\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n  <title>Frases Motivadoras</title>\r\n  <link rel=\"stylesheet\" href=\"styles.css\">\r\n</head>\r\n<body>\r\n  <h1>Generador de Frases Motivadoras</h1>\r\n  <div class=\"container\">\r\n    <button id=\"generateButton\">Generar Frase</button>\r\n    <div id=\"phraseDisplay\"></div>\r\n  </div>\r\n  <script src=\"script.js\"></script>\r\n</body>\r\n</html>\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Archivo CSS (`styles.css`)**"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "body {\r\n    font-family: Arial, sans-serif;\r\n    margin: 20px;\r\n    background-color: #f0f8ff;\r\n    text-align: center;\r\n  }\r\n  \r\n  .container {\r\n    max-width: 600px;\r\n    margin: auto;\r\n    padding: 20px;\r\n    background-color: white;\r\n    border-radius: 8px;\r\n    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);\r\n  }\r\n  \r\n  button {\r\n    padding: 10px 20px;\r\n    background-color: #28a745;\r\n    color: white;\r\n    border: none;\r\n    border-radius: 4px;\r\n    cursor: pointer;\r\n    font-size: 16px;\r\n  }\r\n  \r\n  button:hover {\r\n    background-color: #218838;\r\n  }\r\n  \r\n  #phraseDisplay {\r\n    margin-top: 20px;\r\n    font-size: 24px;\r\n    font-style: italic;\r\n    color: #555;\r\n  }\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Archivo JavaScript (`script.js`)**"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "const phrases = [\r\n    'El éxito es la suma de pequeños esfuerzos repetidos día tras día.',\r\n    'Cree en ti mismo y todo será posible.',\r\n    'El fracaso es solo la oportunidad de comenzar de nuevo con más experiencia.',\r\n    'La disciplina es el puente entre metas y logros.',\r\n    'Cada día es una nueva oportunidad para cambiar tu vida.',\r\n    'El único límite a tus logros es tu propia imaginación.',\r\n    'No importa lo lento que avances, siempre estás por delante de quien no lo intenta.',\r\n    'Tu actitud determina tu altitud.',\r\n    'Persiste hasta que el éxito sea inevitable.',\r\n    'Las grandes cosas nunca vienen de la zona de confort.',\r\n  ];\r\n  \r\n  const generateButton = document.getElementById('generateButton');\r\n  const phraseDisplay = document.getElementById('phraseDisplay');\r\n  \r\n  // Función para generar una frase aleatoria\r\n  const generateRandomPhrase = () => {\r\n    const randomIndex = Math.floor(Math.random() * phrases.length);\r\n    return phrases[randomIndex];\r\n  };\r\n  \r\n  // Evento para mostrar una nueva frase al hacer clic\r\n  generateButton.addEventListener('click', () => {\r\n    phraseDisplay.textContent = generateRandomPhrase();\r\n  });\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Ejercicio 5: Calculadora de IMC**\r\n**Objetivo**: Combinar todos los conceptos: variables, funciones, estructuras de control y manipulación del DOM.  \r\n**Descripción**: Crear una calculadora de Índice de Masa Corporal (IMC):\r\n1. Solicita el peso y la altura del usuario a través de un formulario.\r\n2. Calcula el IMC usando la fórmula: `IMC = peso / (altura * altura)`.\r\n3. Muestra un mensaje indicando si el usuario está en peso bajo, normal, sobrepeso o obesidad.\r\n\r\n**Buenas prácticas**:\r\n- Valida los datos de entrada para asegurarte de que sean números positivos.\r\n- Usa funciones separadas para calcular y mostrar los resultados.\r\n- Implementa estilos básicos con CSS para que la aplicación sea visualmente atractiva.\r\n\r\n---\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Archivo HTML (`index.html`)**"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n  <meta charset=\"UTF-8\">\r\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n  <title>Calculadora de IMC</title>\r\n  <link rel=\"stylesheet\" href=\"styles.css\">\r\n</head>\r\n<body>\r\n  <h1>Calculadora de IMC</h1>\r\n  <div class=\"container\">\r\n    <label for=\"weightInput\">Peso (kg):</label>\r\n    <input type=\"number\" id=\"weightInput\" placeholder=\"Ingrese su peso\">\r\n\r\n    <label for=\"heightInput\">Altura (m):</label>\r\n    <input type=\"number\" id=\"heightInput\" placeholder=\"Ingrese su altura\">\r\n\r\n    <button id=\"calculateButton\">Calcular IMC</button>\r\n    <div id=\"result\"></div>\r\n  </div>\r\n  <script src=\"script.js\"></script>\r\n</body>\r\n</html>\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Archivo CSS (`styles.css`)**"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "body {\r\n    font-family: Arial, sans-serif;\r\n    margin: 20px;\r\n    background-color: #f9f9f9;\r\n  }\r\n  \r\n  .container {\r\n    max-width: 400px;\r\n    margin: auto;\r\n    padding: 20px;\r\n    background-color: white;\r\n    border-radius: 8px;\r\n    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);\r\n  }\r\n  \r\n  label {\r\n    display: block;\r\n    margin: 10px 0 5px;\r\n  }\r\n  \r\n  input {\r\n    width: 100%;\r\n    padding: 8px;\r\n    margin-bottom: 10px;\r\n    border: 1px solid #ccc;\r\n    border-radius: 4px;\r\n  }\r\n  \r\n  button {\r\n    width: 100%;\r\n    padding: 10px;\r\n    background-color: #007bff;\r\n    color: white;\r\n    border: none;\r\n    border-radius: 4px;\r\n    cursor: pointer;\r\n  }\r\n  \r\n  button:hover {\r\n    background-color: #0056b3;\r\n  }\r\n  \r\n  #result {\r\n    margin-top: 20px;\r\n    font-size: 18px;\r\n    color: #333;\r\n  }\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Archivo JavaScript (`script.js`)**"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "const calculateButton = document.getElementById('calculateButton');\r\nconst weightInput = document.getElementById('weightInput');\r\nconst heightInput = document.getElementById('heightInput');\r\nconst result = document.getElementById('result');\r\n\r\n// Función para calcular el IMC\r\nconst calculateBMI = (weight, height) => {\r\n  if (weight <= 0 || height <= 0) {\r\n    return 'Por favor, ingrese valores válidos.';\r\n  }\r\n\r\n  const bmi = weight / (height * height);\r\n  let category = '';\r\n\r\n  if (bmi < 18.5) {\r\n    category = 'Peso bajo';\r\n  } else if (bmi < 24.9) {\r\n    category = 'Peso normal';\r\n  } else if (bmi < 29.9) {\r\n    category = 'Sobrepeso';\r\n  } else {\r\n    category = 'Obesidad';\r\n  }\r\n\r\n  return `Tu IMC es ${bmi.toFixed(2)} (${category}).`;\r\n};\r\n\r\n// Evento al hacer clic en el botón \"Calcular IMC\"\r\ncalculateButton.addEventListener('click', () => {\r\n  const weight = parseFloat(weightInput.value);\r\n  const height = parseFloat(heightInput.value);\r\n\r\n  // Validar entradas\r\n  if (isNaN(weight) || isNaN(height)) {\r\n    result.textContent = 'Por favor, ingrese valores numéricos válidos.';\r\n    return;\r\n  }\r\n\r\n  result.textContent = calculateBMI(weight, height);\r\n});\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### Consideraciones Generales\r\n1. **Estilo de Código**:\r\n   - Usa nombres de variables y funciones descriptivos y en `camelCase`.\r\n   - Indenta correctamente el código.\r\n   - Agrega comentarios claros y concisos.\r\n2. **Seguridad**:\r\n   - Escapa las entradas del usuario cuando interactúen con el DOM.\r\n   - Usa la validación de datos tanto en el cliente como en el servidor, si aplica.\r\n3. **Accesibilidad**:\r\n   - Usa etiquetas semánticas en el HTML.\r\n   - Asegúrate de que la aplicación funcione con teclado.\r\n"
+            ],
+            "outputs": []
+        }
+    ]
+}

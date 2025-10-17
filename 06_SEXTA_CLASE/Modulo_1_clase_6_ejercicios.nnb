@@ -1,0 +1,263 @@
+{
+    "cells": [
+        {
+            "language": "markdown",
+            "source": [
+                "### Ejercicio 1: **Diseño de una interfaz de aplicación empresarial con Flexbox**\r\n**Objetivo:** Crear un diseño de una página de inicio para una aplicación empresarial utilizando Flexbox.\r\n\r\n**Instrucciones:**\r\n1. Crea un archivo HTML con una estructura básica de página (header, main, sidebar, footer).\r\n2. Utiliza Flexbox para organizar el `header`, `sidebar`, y `main` en una disposición de 3 columnas.\r\n3. El `header` debe ocupar toda la parte superior de la página, el `sidebar` debe estar en el lado izquierdo y el `main` debe ocupar el espacio restante.\r\n4. Aplica un `footer` al final de la página con Flexbox.\r\n5. Asegúrate de que la interfaz sea adaptable para dispositivos móviles (usa media queries).\r\n\r\n**Mejores prácticas:**\r\n- Sigue la Guía de estilo de JavaScript de Airbnb para nombrar clases y variables.\r\n- Usa las mejores prácticas de seguridad en el HTML y CSS (por ejemplo, evita el uso de `!important`).\r\n---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "**Estructura de carpetas y archivos:**\r\n```\r\n/ejercicio-1-flexbox\r\n  ├── index.html\r\n  └── styles.css\r\n```\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "**Solución:**\r\n**index.html**\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "<!DOCTYPE html>\r\n<html lang=\"es\">\r\n<head>\r\n  <meta charset=\"UTF-8\">\r\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n  <title>Página de Inicio</title>\r\n  <link rel=\"stylesheet\" href=\"styles.css\">\r\n</head>\r\n<body>\r\n  <header>\r\n    <h1>Bienvenido a la Aplicación Empresarial</h1>\r\n  </header>\r\n\r\n  <div class=\"container\">\r\n    <aside class=\"sidebar\">\r\n      <nav>\r\n        <ul>\r\n          <li><a href=\"#\">Inicio</a></li>\r\n          <li><a href=\"#\">Servicios</a></li>\r\n          <li><a href=\"#\">Nosotros</a></li>\r\n          <li><a href=\"#\">Contacto</a></li>\r\n        </ul>\r\n      </nav>\r\n    </aside>\r\n\r\n    <main class=\"main-content\">\r\n      <h2>Contenido Principal</h2>\r\n      <p>Bienvenido al área principal de la aplicación.</p>\r\n    </main>\r\n  </div>\r\n\r\n  <footer>\r\n    <p>&copy; 2025 Empresa XYZ</p>\r\n  </footer>\r\n</body>\r\n</html>\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "**styles.css**"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "/* Estilos generales */\r\nbody {\r\n    font-family: Arial, sans-serif;\r\n    margin: 0;\r\n    padding: 0;\r\n  }\r\n  \r\n  /* Contenedor principal */\r\n  .container {\r\n    display: flex;\r\n    flex-wrap: wrap;\r\n  }\r\n  \r\n  /* Estilo para el sidebar */\r\n  .sidebar {\r\n    background-color: #f4f4f4;\r\n    padding: 20px;\r\n    width: 20%;\r\n  }\r\n  \r\n  /* Estilo para el main content */\r\n  .main-content {\r\n    background-color: #fff;\r\n    padding: 20px;\r\n    width: 80%;\r\n  }\r\n  \r\n  /* Estilos para el header */\r\n  header {\r\n    background-color: #333;\r\n    color: white;\r\n    padding: 15px 0;\r\n    text-align: center;\r\n  }\r\n  \r\n  /* Estilos para el footer */\r\n  footer {\r\n    background-color: #333;\r\n    color: white;\r\n    text-align: center;\r\n    padding: 10px 0;\r\n    position: fixed;\r\n    width: 100%;\r\n    bottom: 0;\r\n  }\r\n  \r\n  /* Responsive */\r\n  @media (max-width: 768px) {\r\n    .container {\r\n      flex-direction: column;\r\n    }\r\n  \r\n    .sidebar, .main-content {\r\n      width: 100%;\r\n    }\r\n  }\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### Ejercicio 2: **Creación de un sistema de navegación con Grid Layout**\r\n**Objetivo:** Desarrollar un sistema de navegación de una empresa utilizando CSS Grid Layout.\r\n\r\n**Instrucciones:**\r\n1. Crea una estructura de navegación que tenga un encabezado con un logo y un menú de navegación con enlaces (por ejemplo, \"Inicio\", \"Servicios\", \"Nosotros\", \"Contacto\").\r\n2. Utiliza CSS Grid para dividir la navegación en filas y columnas.\r\n3. Asegúrate de que el diseño sea flexible y responsive, adaptándose a pantallas pequeñas utilizando media queries.\r\n4. Añade hover effects en los enlaces de la barra de navegación.\r\n\r\n**Mejores prácticas:**\r\n- Escribe CSS modular y reutilizable.\r\n- Utiliza clases específicas para cada sección.\r\n---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "**Estructura de carpetas y archivos:**\r\n```\r\n/ejercicio-2-grid\r\n  ├── index.html\r\n  └── styles.css\r\n```\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "**Solución:**\r\n**index.html**\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "<!DOCTYPE html>\r\n<html lang=\"es\">\r\n<head>\r\n  <meta charset=\"UTF-8\">\r\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n  <title>Sistema de Navegación</title>\r\n  <link rel=\"stylesheet\" href=\"styles.css\">\r\n</head>\r\n<body>\r\n  <header>\r\n    <h1>Aplicación Empresarial</h1>\r\n  </header>\r\n\r\n  <nav>\r\n    <ul>\r\n      <li><a href=\"#\">Inicio</a></li>\r\n      <li><a href=\"#\">Servicios</a></li>\r\n      <li><a href=\"#\">Nosotros</a></li>\r\n      <li><a href=\"#\">Contacto</a></li>\r\n    </ul>\r\n  </nav>\r\n\r\n  <main>\r\n    <h2>Contenido Principal</h2>\r\n    <p>Bienvenido al sistema de navegación usando Grid.</p>\r\n  </main>\r\n\r\n  <footer>\r\n    <p>&copy; 2025 Empresa XYZ</p>\r\n  </footer>\r\n</body>\r\n</html>\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "**styles.css**"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "/* Estilos generales */\r\nbody {\r\n    font-family: Arial, sans-serif;\r\n    margin: 0;\r\n    padding: 0;\r\n  }\r\n  \r\n  /* Estilo para el header */\r\n  header {\r\n    background-color: #333;\r\n    color: white;\r\n    padding: 15px 0;\r\n    text-align: center;\r\n  }\r\n  \r\n  /* Estilo para el nav */\r\n  nav ul {\r\n    display: grid;\r\n    grid-template-columns: repeat(4, 1fr);\r\n    background-color: #f4f4f4;\r\n    margin: 0;\r\n    padding: 0;\r\n    list-style: none;\r\n  }\r\n  \r\n  nav ul li {\r\n    text-align: center;\r\n    padding: 10px;\r\n  }\r\n  \r\n  nav ul li a {\r\n    text-decoration: none;\r\n    color: #333;\r\n  }\r\n  \r\n  nav ul li:hover {\r\n    background-color: #ddd;\r\n  }\r\n  \r\n  /* Estilo para el main */\r\n  main {\r\n    padding: 20px;\r\n    background-color: #fff;\r\n  }\r\n  \r\n  /* Estilo para el footer */\r\n  footer {\r\n    background-color: #333;\r\n    color: white;\r\n    text-align: center;\r\n    padding: 10px 0;\r\n    position: fixed;\r\n    width: 100%;\r\n    bottom: 0;\r\n  }\r\n  \r\n  /* Responsive */\r\n  @media (max-width: 768px) {\r\n    nav ul {\r\n      grid-template-columns: 1fr 1fr;\r\n    }\r\n  }\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### Ejercicio 3: **Aplicación de tipado en TypeScript: Gestión de productos**\r\n**Objetivo:** Implementar una clase en TypeScript para gestionar productos de una tienda.\r\n\r\n**Instrucciones:**\r\n1. Crea una clase `Producto` con las siguientes propiedades: `id`, `nombre`, `precio` y `cantidad`.\r\n2. Define un constructor para inicializar estos valores.\r\n3. Crea métodos para:\r\n   - Calcular el total de un producto (`precio * cantidad`).\r\n   - Mostrar un resumen de los detalles del producto.\r\n4. Utiliza tipos específicos para cada propiedad de la clase (e.g., `string`, `number`).\r\n5. Crea una instancia de la clase `Producto` y muestra los resultados de sus métodos.\r\n\r\n**Mejores prácticas:**\r\n- Usa el tipado fuerte en TypeScript para evitar errores de tipo.\r\n- Sigue Clean Code y OWASP Secure Coding Practices (evitar el uso de `any`).\r\n\r\n---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "**Estructura de carpetas y archivos:**\r\n```\r\n/ejercicio-3-typescript\r\n  ├── index.ts\r\n  └── tsconfig.json\r\n```\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "**Solución:**\r\n**index.ts**\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "**typescript**"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "// Definición de la clase Producto\r\nclass Producto {\r\n    id: number;\r\n    nombre: string;\r\n    precio: number;\r\n    cantidad: number;\r\n  \r\n    constructor(id: number, nombre: string, precio: number, cantidad: number) {\r\n      this.id = id;\r\n      this.nombre = nombre;\r\n      this.precio = precio;\r\n      this.cantidad = cantidad;\r\n    }\r\n  \r\n    // Método para calcular el total\r\n    calcularTotal(): number {\r\n      return this.precio * this.cantidad;\r\n    }\r\n  \r\n    // Método para mostrar el resumen del producto\r\n    mostrarResumen(): string {\r\n      return `Producto: ${this.nombre}, Precio: $${this.precio}, Cantidad: ${this.cantidad}, Total: $${this.calcularTotal()}`;\r\n    }\r\n  }\r\n  \r\n  // Crear un producto\r\n  const producto1 = new Producto(1, 'Laptop', 1000, 2);\r\n  \r\n  // Mostrar el resumen\r\n  console.log(producto1.mostrarResumen());\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "**tsconfig.json**"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "{\r\n    \"compilerOptions\": {\r\n      \"target\": \"ES6\",\r\n      \"module\": \"commonjs\",\r\n      \"strict\": true\r\n    }\r\n  }\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### Ejercicio 4: **Manipulación del DOM con JavaScript: Interacción de formulario**\r\n**Objetivo:** Crear un formulario para añadir productos a un carrito de compras y actualizar la visualización del carrito usando JavaScript.\r\n\r\n**Instrucciones:**\r\n1. Crea un formulario con campos para el nombre del producto, precio y cantidad.\r\n2. Al enviar el formulario, añade el producto al carrito de compras, mostrando una lista dinámica en la página.\r\n3. Usa JavaScript para actualizar la lista del carrito en el DOM sin recargar la página.\r\n4. Implementa una función para calcular el total del carrito.\r\n5. Asegúrate de que el formulario valide la entrada del usuario antes de añadir productos.\r\n\r\n**Mejores prácticas:**\r\n- Utiliza eventos de manera eficiente (`addEventListener`).\r\n- Asegúrate de validar las entradas de los usuarios antes de interactuar con el DOM.\r\n  \r\n---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "**Estructura de carpetas y archivos:**\r\n```\r\n/ejercicio-4-dom\r\n  ├── index.html\r\n  ├── script.js\r\n  └── styles.css\r\n```\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "**Solución:**\r\n**index.html**\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "<!DOCTYPE html>\r\n<html lang=\"es\">\r\n<head>\r\n  <meta charset=\"UTF-8\">\r\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n  <title>Formulario de Producto</title>\r\n  <link rel=\"stylesheet\" href=\"styles.css\">\r\n</head>\r\n<body>\r\n  <form id=\"formProducto\">\r\n    <label for=\"nombre\">Nombre del Producto:</label>\r\n    <input type=\"text\" id=\"nombre\" required>\r\n\r\n    <label for=\"precio\">Precio:</label>\r\n    <input type=\"number\" id=\"precio\" required>\r\n\r\n    <label for=\"cantidad\">Cantidad:</label>\r\n    <input type=\"number\" id=\"cantidad\" required>\r\n\r\n    <button type=\"submit\">Añadir al carrito</button>\r\n  </form>\r\n\r\n  <h2>Carrito de Compras</h2>\r\n  <ul id=\"carrito\"></ul>\r\n\r\n  <script src=\"script.js\"></script>\r\n</body>\r\n</html>\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "**script.js**"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "document.getElementById('formProducto').addEventListener('submit', function(event) {\r\n    event.preventDefault();\r\n  \r\n    const nombre = document.getElementById('nombre').value;\r\n    const precio = parseFloat(document.getElementById('precio').value);\r\n    const cantidad = parseInt(document.getElementById('cantidad').value);\r\n  \r\n    if (!nombre || isNaN(precio) || isNaN(cantidad)) {\r\n      alert('Por favor, complete todos los campos correctamente.');\r\n      return;\r\n    }\r\n  \r\n    const total = precio * cantidad;\r\n  \r\n    const itemCarrito = document.createElement('li');\r\n    itemCarrito.textContent = `${nombre} - $${precio} x${cantidad} = $${total}`;\r\n    document.getElementById('carrito').appendChild(itemCarrito);\r\n  });\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "**styles.css**"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "/* Estilos generales */\r\nbody {\r\n    font-family: Arial, sans-serif;\r\n    margin: 0;\r\n    padding: 0;\r\n  }\r\n  \r\n  /* Estilo para el formulario */\r\n  form {\r\n    margin: 20px;\r\n    padding: 10px;\r\n    background-color: #f4f4f4;\r\n  }\r\n  \r\n  label {\r\n    display: block;\r\n    margin-bottom: 5px;\r\n  }\r\n  \r\n  input {\r\n    width: 100%;\r\n    padding: 8px;\r\n    margin-bottom: 10px;\r\n  }\r\n  \r\n  button {\r\n    padding: 10px 15px;\r\n    background-color: #333;\r\n    color: white;\r\n    border: none;\r\n    cursor: pointer;\r\n  }\r\n  \r\n  /* Estilo para el carrito */\r\n  h2 {\r\n    margin: 20px;\r\n  }\r\n  \r\n  ul {\r\n    list-style-type: none;\r\n    padding: 0;\r\n  }\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### Ejercicio 5: **Estructuras de control y bucles en JavaScript: Descuentos por cantidad**\r\n**Objetivo:** Implementar un sistema de descuentos para clientes según la cantidad de productos que compren.\r\n\r\n**Instrucciones:**\r\n1. Crea una función que calcule el precio final de una compra con descuento, teniendo en cuenta la cantidad de productos comprados.\r\n2. Los descuentos aplican según la siguiente lógica:\r\n   - Si compra entre 1 y 5 productos, el descuento es del 5%.\r\n   - Si compra entre 6 y 10 productos, el descuento es del 10%.\r\n   - Si compra más de 10 productos, el descuento es del 15%.\r\n3. La función debe usar estructuras de control (if/else) y bucles (para calcular el precio total).\r\n4. Muestra el precio final con descuento en el navegador.\r\n\r\n**Mejores prácticas:**\r\n- Utiliza `const` y `let` para la declaración de variables, y evita `var`.\r\n- Sigue la Guía de estilo de JavaScript de Airbnb para las convenciones de nombres.\r\n---"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "**Estructura de carpetas y archivos:**\r\n```\r\n/ejercicio-5-descuentos\r\n  ├── index.html\r\n  └── script.js\r\n```\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "**Solución:**\r\n**index.html**\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "<!DOCTYPE html>\r\n<html lang=\"es\">\r\n<head>\r\n  <meta charset=\"UTF-8\">\r\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n  <title>Descuentos por Cantidad</title>\r\n</head>\r\n<body>\r\n  <h2>Calculadora de Descuentos</h2>\r\n  <form id=\"formDescuento\">\r\n    <label for=\"cantidad\">Cantidad de productos:</label>\r\n    <input type=\"number\" id=\"cantidad\" required>\r\n    <button type=\"submit\">Calcular Total</button>\r\n  </form>\r\n\r\n  <p id=\"resultado\"></p>\r\n\r\n  <script src=\"script.js\"></script>\r\n</body>\r\n</html>\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "**script.js**"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "document.getElementById('formDescuento').addEventListener('submit', function(event) {\r\n    event.preventDefault();\r\n  \r\n    const cantidad = parseInt(document.getElementById('cantidad').value);\r\n  \r\n    if (isNaN(cantidad) || cantidad <= 0) {\r\n      alert('Por favor, ingresa una cantidad válida.');\r\n      return;\r\n    }\r\n  \r\n    let descuento = 0;\r\n    let precioUnitario = 100;\r\n  \r\n    if (cantidad >= 1 && cantidad <= 5) {\r\n      descuento = 0.05;\r\n    } else if (cantidad >= 6 && cantidad <= 10) {\r\n      descuento = 0.1;\r\n    } else if (cantidad > 10) {\r\n      descuento = 0.15;\r\n    }\r\n  \r\n    const total = precioUnitario * cantidad * (1 - descuento);\r\n    document.getElementById('resultado').textContent = `Total: $${total.toFixed(2)} (Descuento: ${descuento * 100}%)`;\r\n  });\r\n  "
+            ],
+            "outputs": []
+        }
+    ]
+}

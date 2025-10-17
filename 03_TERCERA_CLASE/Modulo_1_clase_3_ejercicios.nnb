@@ -1,0 +1,144 @@
+{
+    "cells": [
+        {
+            "language": "markdown",
+            "source": [
+                "## **Ejercicios Prácticos**\r\n\r\n### **Ejercicio 1: Gestión de Inventario**\r\n**Descripción**: Escribe una función para filtrar productos con bajo inventario (menos de un umbral específico) en un almacén.  \r\n**Instrucción**: Dado un arreglo de productos, cada uno con un `nombre` y `cantidad`, devuelve una lista de nombres con inventario insuficiente.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "// Ejercicio 1\r\nconst productos = [\r\n    { nombre: 'Lápiz', cantidad: 50 },\r\n    { nombre: 'Cuaderno', cantidad: 20 },\r\n    { nombre: 'Borrador', cantidad: 5 },\r\n    { nombre: 'Marcador', cantidad: 10 },\r\n  ];\r\n  \r\n  function obtenerProductosConInventarioBajo(productos, umbral) {\r\n    if (!Array.isArray(productos)) {\r\n      throw new Error('El parámetro productos debe ser un arreglo.');\r\n    }\r\n  \r\n    return productos\r\n      .filter((producto) => producto.cantidad < umbral)\r\n      .map((producto) => producto.nombre);\r\n  }\r\n  \r\n  // Prueba\r\n  console.log(obtenerProductosConInventarioBajo(productos, 15));\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Ejercicio 2: Cálculo de Bonificaciones**\r\n**Descripción**: Crea una función para calcular las bonificaciones de empleados. Las bonificaciones son un porcentaje del salario dependiendo del desempeño.  \r\n**Instrucción**: Dado un arreglo de empleados, calcula y agrega su bonificación.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "// Ejercicio 2\r\nconst empleados = [\r\n    { nombre: 'Ana', salario: 5000, desempeño: 'excelente' },\r\n    { nombre: 'Juan', salario: 4000, desempeño: 'bueno' },\r\n    { nombre: 'Sofía', salario: 3000, desempeño: 'regular' },\r\n  ];\r\n  \r\n  function calcularBonificaciones(empleados) {\r\n    const porcentajeBonificacion = {\r\n      excelente: 0.2,\r\n      bueno: 0.1,\r\n      regular: 0.05,\r\n    };\r\n  \r\n    return empleados.map((empleado) => {\r\n      const bonificacion =\r\n        empleado.salario * (porcentajeBonificacion[empleado.desempeño] || 0);\r\n      return { ...empleado, bonificacion };\r\n    });\r\n  }\r\n  \r\n  // Prueba\r\n  console.log(calcularBonificaciones(empleados));\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Ejercicio 3: Análisis de Ventas**\r\n**Descripción**: Escribe una función para encontrar el producto más vendido.  \r\n**Instrucción**: Dado un arreglo de ventas con `producto` y `cantidad`, devuelve el producto más vendido.\r\n\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "// Ejercicio 3\r\nconst ventas = [\r\n    { producto: 'Laptop', cantidad: 10 },\r\n    { producto: 'Tablet', cantidad: 15 },\r\n    { producto: 'Smartphone', cantidad: 20 },\r\n    { producto: 'Audífonos', cantidad: 25 },\r\n  ];\r\n  \r\n  function obtenerProductoMasVendido(ventas) {\r\n    return ventas.reduce((max, venta) =>\r\n      venta.cantidad > max.cantidad ? venta : max\r\n    ).producto;\r\n  }\r\n  \r\n  // Prueba\r\n  console.log(obtenerProductoMasVendido(ventas));\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Ejercicio 4: Filtrado de Clientes Morosos**\r\n**Descripción**: Filtra clientes que tengan facturas vencidas.  \r\n**Instrucción**: Dado un arreglo de clientes con `nombre`, `facturasPendientes` y `díasVencidos`, devuelve clientes con más de 30 días vencidos.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "// Ejercicio 4\r\nconst clientes = [\r\n    { nombre: 'Empresa A', facturasPendientes: 5, díasVencidos: 40 },\r\n    { nombre: 'Empresa B', facturasPendientes: 3, díasVencidos: 20 },\r\n    { nombre: 'Empresa C', facturasPendientes: 0, díasVencidos: 0 },\r\n  ];\r\n  \r\n  function filtrarClientesMorosos(clientes) {\r\n    return clientes.filter((cliente) => cliente.díasVencidos > 30);\r\n  }\r\n  \r\n  // Prueba\r\n  console.log(filtrarClientesMorosos(clientes));\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Ejercicio 5: Control de Usuarios Activos**\r\n**Descripción**: Dado un arreglo de usuarios, encuentra los que están activos.  \r\n**Instrucción**: Cada usuario tiene `nombre` y `activo`. Devuelve una lista con sus nombres.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "// Ejercicio 5\r\nconst usuarios = [\r\n    { nombre: 'Laura', activo: true },\r\n    { nombre: 'Carlos', activo: false },\r\n    { nombre: 'Lucía', activo: true },\r\n  ];\r\n  \r\n  function obtenerUsuariosActivos(usuarios) {\r\n    return usuarios.filter((usuario) => usuario.activo).map((usuario) => usuario.nombre);\r\n  }\r\n  \r\n  // Prueba\r\n  console.log(obtenerUsuariosActivos(usuarios));\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Ejercicio 6: Validación de Correo Electrónico**\r\n**Descripción**: Escribe una función para validar correos electrónicos.  \r\n**Instrucción**: Asegúrate de usar una expresión regular y devolver `true` o `false`.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "// Ejercicio 6\r\nfunction validarCorreo(correo) {\r\n    const regex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\r\n    return regex.test(correo);\r\n  }\r\n  \r\n  // Prueba\r\n  console.log(validarCorreo('test@empresa.com')); // true\r\n  console.log(validarCorreo('test@empresa')); // false\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Ejercicio 7: Cálculo de Impuestos**\r\n**Descripción**: Calcula el impuesto total de una lista de productos.  \r\n**Instrucción**: Cada producto tiene `precio` y `tasaImpuesto`.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "// Ejercicio 7\r\nconst productosImpuestos = [\r\n    { precio: 100, tasaImpuesto: 0.19 },\r\n    { precio: 200, tasaImpuesto: 0.16 },\r\n    { precio: 150, tasaImpuesto: 0.10 },\r\n  ];\r\n  \r\n  function calcularImpuestoTotal(productos) {\r\n    return productos.reduce((total, producto) => total + producto.precio * producto.tasaImpuesto, 0);\r\n  }\r\n  \r\n  // Prueba\r\n  console.log(calcularImpuestoTotal(productosImpuestos));\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Ejercicio 8: Generar Reporte de Ventas**\r\n**Descripción**: Crea una función que devuelva un reporte resumido de ventas por categoría.  \r\n**Instrucción**: Cada venta tiene `categoría` y `monto`.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "// Ejercicio 8\r\nconst ventasCategoria = [\r\n    { categoría: 'Electrónica', monto: 100 },\r\n    { categoría: 'Ropa', monto: 50 },\r\n    { categoría: 'Electrónica', monto: 200 },\r\n  ];\r\n  \r\n  function generarReporteVentas(ventas) {\r\n    return ventas.reduce((reporte, venta) => {\r\n      reporte[venta.categoría] = (reporte[venta.categoría] || 0) + venta.monto;\r\n      return reporte;\r\n    }, {});\r\n  }\r\n  \r\n  // Prueba\r\n  console.log(generarReporteVentas(ventasCategoria));\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Ejercicio 9: Encriptación de Contraseñas**\r\n**Descripción**: Escribe una función para encriptar contraseñas.  \r\n**Instrucción**: Usa un algoritmo de hashing básico (simulado con un hash estático en este caso).\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "// Ejercicio 9\r\nfunction encriptarContrasena(contrasena) {\r\n    const salt = '123456';\r\n    return btoa(contrasena + salt);\r\n  }\r\n  \r\n  // Prueba\r\n  console.log(encriptarContrasena('mi_contrasena_segura'));\r\n  "
+            ],
+            "outputs": []
+        },
+        {
+            "language": "markdown",
+            "source": [
+                "### **Ejercicio 10: Control de Acceso**\r\n**Descripción**: Crea un sistema de control de acceso.  \r\n**Instrucción**: Cada usuario tiene `rol` y `accionesPermitidas`.\r\n"
+            ],
+            "outputs": []
+        },
+        {
+            "language": "typescript",
+            "source": [
+                "// Ejercicio 10\r\nconst usuariosAcceso = [\r\n    { rol: 'admin', accionesPermitidas: ['crear', 'editar', 'eliminar'] },\r\n    { rol: 'usuario', accionesPermitidas: ['ver'] },\r\n  ];\r\n  \r\n  function verificarAcceso(rol, accion) {\r\n    const usuario = usuariosAcceso.find((u) => u.rol === rol);\r\n    return usuario ? usuario.accionesPermitidas.includes(accion) : false;\r\n  }\r\n  \r\n  // Prueba\r\n  console.log(verificarAcceso('admin', 'crear')); // true\r\n  console.log(verificarAcceso('usuario', 'editar')); // false\r\n  ```\r\n  "
+            ],
+            "outputs": []
+        }
+    ]
+}
